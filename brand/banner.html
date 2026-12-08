@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Old+Standard+TT:ital@1&family=Special+Elite&display=block" rel="stylesheet" />
+<style>
+  html, body { margin: 0; width: 1500px; height: 500px; overflow: hidden; background: #0a0d1a; }
+  .t-mark { font-family: Michroma, sans-serif; font-size: 132px; letter-spacing: 14px; fill: #efe6d2; }
+  .t-sub { font-family: "Old Standard TT", serif; font-style: italic; font-size: 34px; fill: #efe6d2; }
+  .t-type { font-family: "Special Elite", monospace; font-size: 17px; letter-spacing: 4px; fill: #ff8a3d; }
+</style></head>
+<body>
+<svg width="1500" height="500" viewBox="0 0 1500 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0d1a" />
+      <stop offset=".6" stop-color="#10152a" />
+      <stop offset="1" stop-color="#0f1c22" />
+    </linearGradient>
+    <radialGradient id="ember" cx="78%" cy="50%" r="45%">
+      <stop offset="0" stop-color="#ff8a3d" stop-opacity=".28" />
+      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="teal" cx="8%" cy="0%" r="40%">
+      <stop offset="0" stop-color="#6fd6c4" stop-opacity=".12" />
+      <stop offset="1" stop-color="#6fd6c4" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#efe6d2" stroke-opacity=".035" />
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" /></filter>
+    <symbol id="cube" viewBox="-12 -13 24 26">
+      <path d="M0 -12 L11 -6 L0 0 L-11 -6 Z" fill="currentColor" opacity=".95" />
+      <path d="M-11 -6 L0 0 L0 12 L-11 6 Z" fill="currentColor" opacity=".55" />
+      <path d="M11 -6 L0 0 L0 12 L11 6 Z" fill="currentColor" opacity=".3" />
+    </symbol>
+  </defs>
+
+  <rect width="1500" height="500" fill="url(#bg)" />
+  <rect width="1500" height="500" fill="url(#grid)" />
+  <rect width="1500" height="500" fill="url(#ember)" />
+  <rect width="1500" height="500" fill="url(#teal)" />
+
+  <!-- stars -->
+  <g fill="#efe6d2">
+    <circle cx="96" cy="64" r="1.4" opacity=".6" /><circle cx="310" cy="40" r="1" opacity=".5" /><circle cx="455" cy="96" r="1.6" opacity=".45" />
+    <circle cx="640" cy="52" r="1.1" opacity=".55" /><circle cx="760" cy="440" r="1.3" opacity=".4" /><circle cx="880" cy="70" r="1" opacity=".5" />
+    <circle cx="1460" cy="80" r="1.4" opacity=".5" /><circle cx="1420" cy="430" r="1.1" opacity=".5" /><circle cx="560" cy="460" r="1" opacity=".35" />
+    <circle cx="1010" cy="456" r="1.5" opacity=".45" /><circle cx="210" cy="140" r="1" opacity=".4" />
+  </g>
+  <g stroke="#ff8a3d" stroke-width="1.4" stroke-linecap="round">
+    <path d="M832 108v14M825 115h14" />
+  </g>
+
+  <!-- cube chain, top right -->
+  <g color="#efe6d2" opacity=".85">
+    <use href="#cube" x="880" y="22" width="26" height="28" /><use href="#cube" x="918" y="22" width="26" height="28" />
+    <use href="#cube" x="956" y="22" width="26" height="28" /><use href="#cube" x="994" y="22" width="26" height="28" />
+    <use href="#cube" x="1032" y="22" width="26" height="28" />
+  </g>
+  <!-- cube chain, bottom right -->
+  <g color="#6fd6c4" opacity=".8">
+    <use href="#cube" x="1300" y="446" width="26" height="28" /><use href="#cube" x="1338" y="446" width="26" height="28" />
+    <use href="#cube" x="1376" y="446" width="26" height="28" /><use href="#cube" x="1414" y="446" width="26" height="28" />
+  </g>
+
+  <!-- helix -->
+  <g transform="translate(1440 120)" fill="none" stroke="#6fd6c4" stroke-width="2" opacity=".55">
+    <path d="M0 0 C 24 25, 24 45, 0 70 S -24 115, 0 140 S 24 185, 0 210" />
+    <path d="M0 0 C -24 25, -24 45, 0 70 S 24 115, 0 140 S -24 185, 0 210" />
+    <path d="M-15 35h30M-15 105h30M-15 175h30" stroke-opacity=".6" />
+  </g>
+
+  <!-- atom -->
+  <g transform="translate(1160 250)" fill="none" stroke-linecap="round">
+    <circle r="205" stroke="#efe6d2" stroke-opacity=".08" stroke-width="1.5" />
+    <circle r="230" stroke="#efe6d2" stroke-opacity=".05" stroke-dasharray="2 10" />
+    <g stroke="#ff8a3d" stroke-width="14" stroke-opacity=".3" filter="url(#soft)">
+      <ellipse rx="190" ry="62" /><ellipse rx="190" ry="62" transform="rotate(60)" /><ellipse rx="190" ry="62" transform="rotate(120)" />
+    </g>
+    <g stroke="#efe6d2" stroke-width="8">
+      <ellipse rx="190" ry="62" /><ellipse rx="190" ry="62" transform="rotate(60)" /><ellipse rx="190" ry="62" transform="rotate(120)" />
+    </g>
+    <g stroke="#ff8a3d" stroke-width="3.4">
+      <ellipse rx="190" ry="62" /><ellipse rx="190" ry="62" transform="rotate(60)" /><ellipse rx="190" ry="62" transform="rotate(120)" />
+    </g>
+    <circle cx="190" cy="0" r="9" fill="#6fd6c4" stroke="#0a0d1a" stroke-width="3" />
+    <circle cx="-95" cy="-164.5" r="9" fill="#6fd6c4" stroke="#0a0d1a" stroke-width="3" />
+    <circle cx="-95" cy="164.5" r="9" fill="#6fd6c4" stroke="#0a0d1a" stroke-width="3" />
+    <circle r="52" fill="#0a0d1a" stroke="#efe6d2" stroke-width="4" />
+    <circle r="40" stroke="#efe6d2" stroke-opacity=".35" stroke-width="1.5" />
+    <g stroke="#efe6d2" stroke-opacity=".5" stroke-width="2">
+      <path d="M0 -40v7M0 33v7M-40 0h7M33 0h7M28.3 -28.3l-5 5M-28.3 28.3l5 -5M28.3 28.3l-5 -5M-28.3 -28.3l5 5" />
+    </g>
+    <circle r="17" stroke="#ff8a3d" stroke-width="4" />
+    <circle r="5.5" fill="#ff8a3d" stroke="none" />
+  </g>
+
+  <!-- wordmark: centred in the safe zone, clear of the avatar (bottom-left) -->
+  <text class="t-type" x="120" y="108">INDEPENDENT RESEARCH LAB · EST. 2026</text>
+  <text class="t-mark" x="112" y="246">AE<tspan fill="#ff8a3d">O</tspan>N</text>
+  <text class="t-sub" x="120" y="302">Memory that outlives the conversation.</text>
+  <path d="M120 328h64" stroke="#ff8a3d" stroke-width="2.4" stroke-linecap="round" />
+</svg>
+</body></html>
