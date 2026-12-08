@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>API keys · AEON Labs</title>
+<meta name="description" content="Create and manage API keys for the AEON SDK developer preview." />
+<meta property="og:title" content="API keys · AEON Labs" />
+<meta property="og:description" content="Create and manage API keys for the AEON SDK developer preview." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://getaeon.dev/console" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://getaeon.dev/console" />
+<meta property="og:site_name" content="AEON Labs" />
+<meta property="og:image" content="https://getaeon.dev/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AEON: Memory that outlives the conversation" />
+<meta name="twitter:site" content="@getaeon" />
+<meta name="twitter:image" content="https://getaeon.dev/og-image.png" />
+<meta name="theme-color" content="#0a0d1a" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -20 40 40'%3E%3Cg fill='none' stroke='%23ff8a3d' stroke-width='2.4'%3E%3Cellipse rx='17' ry='6'/%3E%3Cellipse rx='17' ry='6' transform='rotate(60)'/%3E%3Cellipse rx='17' ry='6' transform='rotate(120)'/%3E%3C/g%3E%3Cg fill='%236fd6c4'%3E%3Ccircle cx='17' r='2.8'/%3E%3Ccircle cx='-8.5' cy='-14.7' r='2.8'/%3E%3Ccircle cx='-8.5' cy='14.7' r='2.8'/%3E%3C/g%3E%3Ccircle r='5' fill='%230a0d1a' stroke='%23efe6d2' stroke-width='1.6'/%3E%3Ccircle r='2' fill='%23ff8a3d'/%3E%3C/svg%3E" />
+<link rel="manifest" href="site.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Special+Elite&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="pro.css" />
+</head>
+<body class="docs-page legal-page console-page">
+<a class="skip-link" href="#legal-main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+<div class="wash" aria-hidden="true"></div>
+<svg class="svg-defs" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="-20 -20 40 40">
+      <g fill="none" stroke="#ff8a3d" stroke-width="1.9"><ellipse rx="16.5" ry="5.8" /><ellipse rx="16.5" ry="5.8" transform="rotate(60)" /><ellipse rx="16.5" ry="5.8" transform="rotate(120)" /></g>
+      <g fill="#6fd6c4" stroke="#0a0d1a" stroke-width=".8"><circle cx="16.5" cy="0" r="2.2" /><circle cx="-8.25" cy="-14.29" r="2.2" /><circle cx="-8.25" cy="14.29" r="2.2" /></g>
+      <circle r="4.8" fill="#0a0d1a" stroke="#efe6d2" stroke-width="1.3" /><circle r="1.9" fill="#ff8a3d" />
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M20 20l-4.5-4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="mini-atom" viewBox="-20 -20 40 40">
+      <g fill="none" stroke="currentColor" stroke-width="1.4"><ellipse rx="17" ry="6" /><ellipse rx="17" ry="6" transform="rotate(60)" /><ellipse rx="17" ry="6" transform="rotate(120)" /></g>
+      <circle r="2.6" fill="currentColor" />
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-header docs-header" id="top">
+  <a class="brand" href="index.html" aria-label="AEON home">
+    <svg class="brand-mark" viewBox="-20 -20 40 40"><use href="#logo" x="-20" y="-20" width="40" height="40"/></svg>
+    <span class="brand-name">AEON</span>
+  </a>
+  <a class="head-x" href="https://x.com/getaeon" target="_blank" rel="noopener" aria-label="AEON on X (@getaeon)" title="@getaeon on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>@getaeon</span></a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="docs.html">Docs</a>
+    <a href="console.html" aria-current="page">API keys</a>
+    <a href="index.html#contact" class="nav-cta">Contact</a>
+  </nav>
+</header>
+
+<main class="dash" id="legal-main">
+  <aside class="dash-side" aria-label="Console">
+    <div class="proj">
+      <span class="proj-mark"><svg viewBox="-20 -20 40 40"><use href="#logo" x="-20" y="-20" width="40" height="40"/></svg></span>
+      <span class="proj-txt"><b>AEON Labs</b><small>Default project</small></span>
+      <span class="pill test">Test mode</span>
+    </div>
+    <nav class="dash-nav">
+      <p class="dash-group">Build</p>
+      <a href="#overview" class="is-active"><svg><use href="#i-grid"/></svg> Overview</a>
+      <a href="#uses"><svg><use href="#i-book"/></svg> What keys do</a>
+      <a href="#keys"><svg><use href="#i-key"/></svg> API keys <span class="count" id="nav-count">0</span></a>
+      <a href="#playground"><svg><use href="#i-play"/></svg> Playground</a>
+      <a href="#logs"><svg><use href="#i-list"/></svg> Request logs</a>
+      <p class="dash-group">Learn</p>
+      <a href="docs.html#quickstart"><svg><use href="#i-book"/></svg> Quickstart</a>
+      <a href="docs.html#api"><svg><use href="#i-book"/></svg> API reference</a>
+    </nav>
+    <div class="dash-status" id="api-status"><span class="ok-dot"></span> Checking API…<small>/api/health</small></div>
+  </aside>
+
+  <div class="dash-main">
+    <header class="dash-head" id="overview">
+      <div>
+        <p class="console-crumb"><a href="docs.html">Docs</a> / <span>Console</span></p>
+        <h1>API keys</h1>
+        <p class="dash-sub">Create a secret key, call the API from your own code or from the playground below, and watch every request land.</p>
+      </div>
+      <div class="dash-actions">
+        <a class="btn-ghost-sm" href="docs.html#api"><svg><use href="#i-book"/></svg> API reference</a>
+        <button class="btn-primary" type="button" data-new-key><svg><use href="#i-plus"/></svg> Create secret key</button>
+      </div>
+    </header>
+
+    <div class="dash-stats">
+      <div class="stat-card"><span>Active keys</span><b id="st-active">0</b><small id="st-active-sub">made in this browser</small></div>
+      <div class="stat-card"><span>Requests · 24h</span><b id="st-req">0</b><svg class="spark" id="st-spark" viewBox="0 0 120 32" preserveAspectRatio="none"></svg></div>
+      <div class="stat-card"><span>Error rate · 24h</span><b id="st-err">0%</b><small id="st-err-sub">no requests yet</small></div>
+      <div class="stat-card"><span>Last request</span><b id="st-last">·</b><small id="st-last-sub">waiting for traffic</small></div>
+    </div>
+
+    <section class="dash-card" id="uses" aria-labelledby="uses-h">
+      <div class="card-head">
+        <div>
+          <h2 id="uses-h">What a key is for</h2>
+          <p>A key gives your app an agent with a memory that lives on our server, not in a chat window. Without a key every request gets a 401. These are the calls a key can make today.</p>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="dtable uses">
+          <thead><tr><th>You want to</th><th>What happens</th><th>Endpoint</th><th>Permission</th><th><span class="sr-only">Try</span></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><b>Give your app its own agent</b></td>
+              <td>Creates an agent with a name and a short persona. The persona becomes node 0 of its record.</td>
+              <td><span class="meth post">POST</span> <code>/api/v1/agents</code></td>
+              <td><code class="scope">agents:write</code></td>
+              <td><button class="btn-ghost-sm" type="button" data-try="create">Try</button></td>
+            </tr>
+            <tr>
+              <td><b>Teach it something</b></td>
+              <td>Seals a memory: a fact, a preference, an observation. Each one is hashed and chained to the one before, so it can't be edited quietly later.</td>
+              <td><span class="meth post">POST</span> <code>/api/v1/agents/:name/memories</code></td>
+              <td><code class="scope">agents:write</code></td>
+              <td><button class="btn-ghost-sm" type="button" data-try="seal">Try</button></td>
+            </tr>
+            <tr>
+              <td><b>Answer users from what it remembers</b></td>
+              <td>Asks a question. The agent answers only from sealed memories and cites the nodes it used. If nothing matches it says it doesn't know. The exchange is sealed too.</td>
+              <td><span class="meth post">POST</span> <code>/api/v1/agents/:name/ask</code></td>
+              <td><code class="scope">agents:write</code></td>
+              <td><button class="btn-ghost-sm" type="button" data-try="ask">Try</button></td>
+            </tr>
+            <tr>
+              <td><b>Search its memory</b></td>
+              <td>Recalls the memories closest to a search, with a score and the words that matched. Leave out <code>q</code> to get the newest ones.</td>
+              <td><span class="meth get">GET</span> <code>/api/v1/agents/:name/memories?q=</code></td>
+              <td><code class="scope">agents:read</code></td>
+              <td><button class="btn-ghost-sm" type="button" data-try="recall">Try</button></td>
+            </tr>
+            <tr>
+              <td><b>Prove nothing was changed</b></td>
+              <td>Recomputes every hash in the agent's record and tells you whether the chain is intact, or the first node where it breaks.</td>
+              <td><span class="meth get">GET</span> <code>/api/v1/agents/:name/verify</code></td>
+              <td><code class="scope">agents:read</code></td>
+              <td><button class="btn-ghost-sm" type="button" data-try="verify">Try</button></td>
+            </tr>
+            <tr>
+              <td><b>Check text before you trust it</b></td>
+              <td>Screens any text for prompt injection, requests for secrets, pressure tactics and unsourced figures. Returns a score and each rule that fired. Nothing is stored.</td>
+              <td><span class="meth post">POST</span> <code>/api/v1/audit</code></td>
+              <td><code class="scope">audit:run</code></td>
+              <td><button class="btn-ghost-sm" type="button" data-try="audit">Try</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="uses-note">Agents belong to the key that made them. Another key, even one of yours, can't read them.</p>
+    </section>
+
+    <section class="dash-card" id="keys" aria-labelledby="keys-h">
+      <div class="card-head">
+        <div><h2 id="keys-h">Secret keys</h2><p>Keys are shown once at creation. After that only the last four characters are visible.</p></div>
+        <div class="card-tools">
+          <label class="search"><svg><use href="#i-search"/></svg><span class="sr-only">Search keys</span><input id="key-search" type="search" placeholder="Search keys" autocomplete="off" /></label>
+          <div class="seg" role="group" aria-label="Filter by environment">
+            <button type="button" class="is-on" data-env-filter="all">All</button><button type="button" data-env-filter="test">Test</button><button type="button" data-env-filter="live">Live</button>
+          </div>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="dtable" aria-labelledby="keys-h">
+          <thead><tr><th>Name</th><th>Secret key</th><th>Permissions</th><th>Created</th><th>Last used</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="key-rows"></tbody>
+        </table>
+      </div>
+      <div class="dash-empty" id="key-empty">
+        <svg viewBox="0 0 24 24"><use href="#i-key"/></svg>
+        <h3>No secret keys yet</h3>
+        <p>Create a test key to start calling the API. It's free and takes a few seconds.</p>
+        <button class="btn-primary" type="button" data-new-key><svg><use href="#i-plus"/></svg> Create secret key</button>
+      </div>
+      <p class="dash-none" id="key-none" hidden>No keys match that search.</p>
+    </section>
+
+    <section class="dash-card" id="playground" aria-labelledby="pg-h">
+      <div class="card-head">
+        <div><h2 id="pg-h">Playground</h2><p>Sends a real request to the API with one of your keys. Permissions, expiry and rate limits all apply.</p></div>
+      </div>
+      <form class="pg" id="pg-form" novalidate>
+        <div class="pg-req">
+          <div class="pg-line">
+            <label class="sr-only" for="pg-endpoint">Endpoint</label>
+            <select id="pg-endpoint">
+              <option value="me">Who am I</option>
+              <option value="create">Create agent</option>
+              <option value="list">List agents</option>
+              <option value="seal">Seal a memory</option>
+              <option value="recall">Recall memories</option>
+              <option value="ask">Ask the agent</option>
+              <option value="verify">Verify the chain</option>
+              <option value="audit">Check text</option>
+            </select>
+            <button class="btn-primary" type="submit" id="pg-send"><svg><use href="#i-play"/></svg> Send</button>
+          </div>
+          <div class="field pg-path-field">
+            <label for="pg-path"><span class="meth get" id="pg-method">GET</span> Path</label>
+            <input id="pg-path" class="mono" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="field">
+            <label for="pg-key">Authorization: Bearer</label>
+            <input id="pg-key" class="mono" placeholder="aeon_sk_test_…" autocomplete="off" spellcheck="false" />
+            <button type="button" class="link-btn" id="pg-use-new" hidden>Use the key you just created</button>
+          </div>
+          <div class="field" id="pg-agent-wrap" hidden>
+            <label for="pg-agent">Agent</label>
+            <input id="pg-agent" class="mono" list="pg-agents" placeholder="Name of one of your agents" autocomplete="off" spellcheck="false" />
+            <datalist id="pg-agents"></datalist>
+            <small class="hint" id="pg-agent-hint">Paste your key above and your agents load here.</small>
+          </div>
+          <div class="field" id="pg-body-wrap">
+            <label for="pg-body">Request body</label>
+            <textarea id="pg-body" class="mono" rows="7" spellcheck="false"></textarea>
+          </div>
+          <p class="pg-scope" id="pg-scope"></p>
+        </div>
+        <div class="pg-res" aria-live="polite">
+          <div class="pg-res-head">
+            <span class="status" id="pg-status">Response</span>
+            <span class="pg-meta" id="pg-meta">Send a request to see the response</span>
+          </div>
+          <pre class="pg-out" id="pg-out"><code>{
+  <span class="j-k">"hint"</span>: <span class="j-s">"Create a key, paste it on the left, fill in the body and press Send."</span>
+}</code></pre>
+        </div>
+      </form>
+    </section>
+
+    <section class="dash-card" id="logs" aria-labelledby="logs-h">
+      <div class="card-head">
+        <div><h2 id="logs-h">Request logs</h2><p>The last 100 requests this browser sent to the API.</p></div>
+        <div class="card-tools"><button class="btn-ghost-sm" type="button" id="logs-clear">Clear logs</button></div>
+      </div>
+      <div class="table-scroll">
+        <table class="dtable logs" aria-labelledby="logs-h">
+          <thead><tr><th>Time</th><th>Request</th><th>Status</th><th>Latency</th><th>Key</th><th>Request ID</th></tr></thead>
+          <tbody id="log-rows"></tbody>
+        </table>
+      </div>
+      <p class="dash-none" id="log-empty">No requests yet. Try the playground above.</p>
+    </section>
+
+    <div class="callout"><b>How keys are kept.</b> We store a SHA-256 hash of each secret, never the secret itself, so a lost key can't be recovered, only revoked and replaced. Test keys are free: 60 requests a minute, 20 agents and 2,000 memories per agent. Live keys with higher limits open in Q1 2027.</div>
+  </div>
+</main>
+
+<div class="modal" id="modal-key" role="dialog" aria-modal="true" aria-labelledby="mk-title" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box key-modal">
+    <button class="modal-x" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+
+    <div class="mk-step" id="mk-form-step">
+      <p class="eyebrow">New secret key</p>
+      <h2 id="mk-title">Create secret key</h2>
+      <form id="key-form" class="key-form" novalidate>
+        <div class="field full"><label for="k-name">Name</label><input id="k-name" maxlength="40" placeholder="e.g. vesper-staging" autocomplete="off" required /><small class="hint">Something you'll recognise in the logs.</small></div>
+        <div class="field"><label for="k-env">Environment</label>
+          <select id="k-env"><option value="test">Test · free</option><option value="live" disabled>Live · opens Q1 2027</option></select>
+        </div>
+        <div class="field"><label for="k-exp">Expiration</label>
+          <select id="k-exp"><option value="30">30 days</option><option value="90" selected>90 days</option><option value="365">1 year</option><option value="0">No expiration</option></select>
+        </div>
+        <fieldset class="field full scopes">
+          <legend>Permissions</legend>
+          <label><input type="checkbox" name="scope" value="agents:read" checked /> <span><b>agents:read</b> List agents, recall memories, verify the chain</span></label>
+          <label><input type="checkbox" name="scope" value="agents:write" checked /> <span><b>agents:write</b> Create agents, seal memories, ask questions</span></label>
+          <label><input type="checkbox" name="scope" value="audit:run" checked /> <span><b>audit:run</b> Check any text for injection and red flags</span></label>
+        </fieldset>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+        <div class="modal-actions"><button class="btn-ghost-sm" type="button" data-close>Cancel</button><button class="btn-primary" type="submit"><svg><use href="#i-key"/></svg> Create key</button></div>
+      </form>
+    </div>
+
+    <div class="mk-step" id="mk-reveal-step" hidden>
+      <p class="eyebrow">Key created</p>
+      <h2>Save your key</h2>
+      <p>This is the only time we'll show it. Store it in a password manager or your server's environment variables.</p>
+      <div class="secret-box">
+        <code id="reveal-key"></code>
+        <button class="btn-primary sm" type="button" data-copy="#reveal-key"><svg><use href="#i-copy"/></svg> Copy</button>
+      </div>
+      <div class="snip">
+        <div class="snip-tabs" role="tablist" aria-label="Code examples">
+          <button role="tab" aria-selected="true" data-snip="curl">cURL</button><button role="tab" aria-selected="false" data-snip="node">Node.js</button><button role="tab" aria-selected="false" data-snip="python">Python</button>
+          <button class="snip-dl" type="button" id="dl-env"><svg><use href="#i-download"/></svg> .env</button>
+        </div>
+        <pre class="snip-code"><code id="snip-code"></code></pre>
+      </div>
+      <label class="ack"><input type="checkbox" id="ack" /> I've stored this key somewhere safe</label>
+      <div class="modal-actions"><button class="btn-ghost-sm" type="button" id="try-key">Try it in the playground</button><button class="btn-primary" type="button" id="reveal-done" disabled>Done</button></div>
+    </div>
+  </div>
+</div>
+
+<button class="to-top" aria-label="Back to top" data-top><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="toast" role="status" aria-live="polite"></div>
+<script src="main.js"></script>
+<script src="keys.js"></script>
+</body>
+</html>
