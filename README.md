@@ -1,0 +1,111 @@
+<p align="center">
+  <img src="og-image.png" alt="AEON" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://getaeon.dev">getaeon.dev</a> ·
+  <a href="https://getaeon.dev/docs">Docs</a> ·
+  <a href="https://getaeon.dev/console">API keys</a> ·
+  <a href="https://x.com/getaeon">@getaeon</a>
+</p>
+
+---
+
+AEON gives an AI agent a memory that lives outside the conversation. You teach it
+things, it seals each one into a hash-linked record, and when someone asks a
+question it answers from that record and tells you which entries it used. If
+nothing in the record covers the question, it says so.
+
+This repository is the whole thing: the website, the developer console and the
+API behind it.
+
+## Try the API
+
+Make a free test key at [getaeon.dev/console](https://getaeon.dev/console), then:
+
+```sh
+export AEON_URL=https://www.getaeon.dev/api/v1
+export AEON_API_KEY=aeon_sk_test_...
+
+curl $AEON_URL/me -H "Authorization: Bearer $AEON_API_KEY"
+```
+
+| Method | Path | Scope | What it does |
+|---|---|---|---|
+| `GET` | `/me` | any | The key you're using, its scopes and limits |
+| `POST` | `/agents` | `agents:write` | Create an agent `{ name, persona? }` |
+| `GET` | `/agents` | `agents:read` | List this key's agents |
+| `POST` | `/agents/:name/memories` | `agents:write` | Seal a memory `{ body, kind?, weight? }` |
+| `GET` | `/agents/:name/memories?q=` | `agents:read` | Recall the closest memories |
+| `POST` | `/agents/:name/ask` | `agents:write` | Ask `{ question }`, get an answer with citations |
+| `GET` | `/agents/:name/verify` | `agents:read` | Recompute every hash in the record |
+| `POST` | `/audit` | `audit:run` | Screen text for injection and other red flags |
+
+Full reference, error codes and limits: [getaeon.dev/docs](https://getaeon.dev/docs).
+
+## How memory is stored
+
+Every node carries the hash of the one before it:
+
+```
+hash = SHA-256(JSON [index, kind, body, weight, parent, created])
+```
+
+Change a single character in an old memory and `verify` reports the first node
+where the chain stops matching. Node 0 holds the agent's persona.
+
+Secret keys are never stored. The server keeps a SHA-256 of each key, its scopes
+and expiry. Keys end in a 6-character checksum, so a mistyped key is rejected
+before any lookup.
+
+## Running it locally
+
+Node 18 or newer, no dependencies.
+
+```sh
+git clone https://github.com/getaeon/aeon.git
+cd aeon
+npm run dev
+```
+
+Open http://localhost:5179. The dev server keeps data in memory, so it resets
+when you stop it.
+
+## Deploying
+
+The site is static and the API runs as Vercel functions in `api/`.
+
+1. Import the repository into Vercel. No build step.
+2. Add Upstash for Redis from the Vercel Marketplace and connect it to the
+   project. That sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+3. Deploy, then check `/api/health` returns `"storage": "connected"`.
+
+Without a database every API route answers `503 storage_not_configured`.
+
+## Layout
+
+```
+api/            serverless functions
+  _lib.js       storage, auth, rate limits, hashing
+  keys.js       create and revoke keys
+  v1/           the public API
+index.html      landing page
+docs.html       handbook and API reference
+console.html    key management and playground
+keys.js         console logic
+main.js         shared site behaviour
+style.css       base styles
+pro.css         layout and components
+brand/          source files for the logo, banner and social card
+scripts/        local dev server
+```
+
+## Security
+
+Found something? Email hello@getaeon.dev with the details instead of opening a
+public issue. See [SECURITY.md](SECURITY.md).
+
+## License
+
+Code is MIT. The AEON name, logo and artwork in `brand/` are not covered by the
+license. See [LICENSE](LICENSE).
