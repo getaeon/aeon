@@ -708,3 +708,18 @@ html, body { overflow-x: clip; }
 .head-x svg { width: 16px; height: 16px; }
 .head-x:hover { color: var(--chalk); border-color: var(--keyline); background: rgba(239, 230, 210, .05); }
 @media (max-width: 1279px) { .head-x { border-color: var(--keyline); color: var(--chalk); } }
+/* GitHub sits right after X; only X takes the auto margin */
+.site-header .head-gh { margin-left: 0; }
+@media (max-width: 1279px) { .site-header .head-gh { margin-left: -.35rem; } }
+@media (min-width: 1280px) { .site-header .head-gh { margin-left: calc(-2rem + 4px); } }
+@media (max-width: 420px) {
+  .legal-page .site-header .site-nav .nav-cta { display: none; }
+  .head-x { width: 34px; height: 34px; }
+  .site-header .head-gh { margin-left: -.45rem; }
+}
+/* X + GitHub as one group */
+.head-social { display: flex; align-items: center; gap: .2rem; flex: none; order: 9; margin-left: -1rem; }
+.head-social .head-x, .site-header .head-social .head-gh { margin: 0; order: 0; }
+@media (max-width: 1279px) { .head-social { order: 0; margin-left: auto; gap: .35rem; } }
+@media (max-width: 420px) { .head-social { gap: .2rem; } }
+@media (max-width: 1279px) { .legal-page .head-social { order: 9; margin-left: 0; } .legal-page .site-header .site-nav { margin-left: auto; } }
