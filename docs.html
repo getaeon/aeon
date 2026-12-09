@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Docs · AEON Labs</title>
-<meta name="description" content="Specifications, concepts and developer guide for the AEON Chronolattice, Proof-of-Resonance and Xylem Engine." />
-<meta property="og:title" content="Docs · AEON Labs" />
-<meta property="og:description" content="Specifications, concepts and developer guide for the AEON Chronolattice, Proof-of-Resonance and Xylem Engine." />
+<title>Docs · AEON</title>
+<meta name="description" content="Quickstart and API reference for AEON, a memory API for AI agents." />
+<meta property="og:title" content="Docs · AEON" />
+<meta property="og:description" content="Quickstart and API reference for AEON, a memory API for AI agents." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://getaeon.dev/docs" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://getaeon.dev/docs" />
-<meta property="og:site_name" content="AEON Labs" />
+<meta property="og:site_name" content="AEON" />
 <meta property="og:image" content="https://getaeon.dev/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -59,10 +59,9 @@
   <button class="nav-toggle docs-toggle" aria-label="Open documentation menu" aria-expanded="false" aria-controls="doc-nav"><span></span><span></span><span></span></button>
   <nav class="site-nav" aria-label="Primary">
     <a href="index.html">Home</a>
-    <a href="index.html#lectures">Sessions</a>
     <a href="index.html#token">Token</a>
     <a href="console.html">API keys</a>
-    <a href="index.html#contact" class="nav-cta">Contact</a>
+    <a href="https://github.com/getaeon/aeon" class="nav-cta" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </header>
 
@@ -74,13 +73,12 @@
       <p class="side-group">Getting started</p>
       <a href="#introduction">Introduction</a>
       <a href="#quickstart">Quickstart</a>
-      <a href="#sdk">Code Vault &amp; SDK</a>
+      <a href="#sdk">Source code</a>
       <p class="side-group">Concepts</p>
-      <a href="#chronolattice">Chronolattice</a>
-      <a href="#nodes">Origin &amp; Moment Nodes</a>
-      <a href="#por">Proof-of-Resonance</a>
-      <a href="#xylem">Xylem Engine</a>
-      <a href="#organs">Perceptors &amp; Reasoners</a>
+      <a href="#chronolattice">The hash chain</a>
+      <a href="#nodes">Node 0 and memories</a>
+      <a href="#por">How ask answers</a>
+      <a href="#organs">The audit</a>
       <p class="side-group">Reference</p>
       <a href="#api">API reference</a>
       <a href="console.html">API keys ↗</a>
@@ -97,10 +95,10 @@
 
   <main class="docs-main" id="doc-main">
     <article class="doc">
-      <p class="eyebrow">Builder's Handbook · v0.4</p>
+      <p class="eyebrow">Docs · API v1</p>
       <h1 id="introduction">Introduction</h1>
-      <p class="doc-lede">AEON is an agent architecture that gives AI systems three things today's models lack: a permanent memory, a stable identity and an internal way to check whether what they are about to say is true.</p>
-      <p>This handbook covers the core concepts, a quickstart for the developer preview, and a reference for the public API. The reference agent used throughout is called <strong>Vesper</strong>.</p>
+      <p class="doc-lede">AEON is a memory API for AI agents. You store what an agent should know, it answers only from that, and every memory is hash-chained so anyone can check nothing was changed.</p>
+      <p>This page covers a quickstart, how the pieces work, and every endpoint that is live today.</p>
       <div class="callout"><b>The API is open.</b> Test keys are free and work right now. Make one on the <a href="console.html">API keys page</a>, then run the three calls below from any terminal.</div>
 
       <h2 id="quickstart">Quickstart</h2>
@@ -131,62 +129,48 @@ curl $AEON_URL/agents/$AGENT/ask \
         <li><b>Ask</b> answers from sealed memories only, cites the nodes it used and seals the exchange. Ask about something it was never told and it says so.</li>
       </ol>
 
-      <h2 id="sdk">Code Vault &amp; SDK</h2>
-      <p>The Code Vault hosts specifications and reference implementations as they stabilise.</p>
+      <h2 id="sdk">Source code</h2>
+      <p>Everything runs from one public repository, <a href="https://github.com/getaeon/aeon" target="_blank" rel="noopener">getaeon/aeon</a>, under the MIT licence.</p>
       <table class="doc-table">
-        <thead><tr><th>Package</th><th>Status</th><th>Description</th></tr></thead>
+        <thead><tr><th>Part</th><th>Status</th><th>Description</th></tr></thead>
         <tbody>
-          <tr><td><code>lattice-spec</code></td><td><span class="pill ok">Published</span></td><td>Node format, hashing and ordering rules</td></tr>
-          <tr><td><code>por-bench</code></td><td><span class="pill warn">Preview</span></td><td>Benchmark suite for Proof-of-Resonance</td></tr>
-          <tr><td><code>REST API v1</code> · <a href="https://github.com/getaeon/aeon/tree/main/api">source</a></td><td><span class="pill ok">Live</span></td><td>Agents, memories, ask, verify and text checks over HTTPS. Any language that can send JSON can use it.</td></tr>
-          <tr><td><code>sdk</code></td><td><span class="pill">Planned</span></td><td>TypeScript client wrapping the REST API</td></tr>
-          <tr><td><code>xylem</code></td><td><span class="pill">Planned</span></td><td>Growth engine and module scaffolding</td></tr>
+          <tr><td><code>REST API v1</code> · <a href="https://github.com/getaeon/aeon/tree/main/api">source</a></td><td><span class="pill ok">Live</span></td><td>Agents, memories, ask, verify, share and audit over HTTPS. Any language that can send JSON can use it.</td></tr>
+          <tr><td><code>console</code></td><td><span class="pill ok">Live</span></td><td>Make test keys and try every endpoint from the browser.</td></tr>
+          <tr><td><code>proof page</code></td><td><span class="pill ok">Live</span></td><td>Public page that re-checks an agent's chain in the visitor's browser.</td></tr>
+          <tr><td><code>redaction</code></td><td><span class="pill warn">Next</span></td><td>Remove a memory's text while keeping a record that it was removed.</td></tr>
         </tbody>
       </table>
 
-      <h2 id="chronolattice">Chronolattice</h2>
-      <p>The Chronolattice is an append-only, hash-linked log of cognitive events. Every node stores its body, metadata and the hash of its parent, so the full history has a provable order and cannot be edited in place.</p>
+      <h2 id="chronolattice">The hash chain</h2>
+      <p>Each agent's memories are an append-only list of nodes. Every node stores the hash of the node before it, so the order is fixed and nothing can be edited in place without breaking the chain.</p>
       <div class="code"><button class="code-copy" aria-label="Copy code"><svg><use href="#i-copy"/></svg></button><pre><code>Node {
-  index:   number        <span class="c">// 0 for the Origin Node</span>
-  parent:  hash | null
+  index:   number        <span class="c">// 0 for the first node</span>
+  parent:  hash          <span class="c">// 64 zeros for node 0</span>
   kind:    "origin" | "fact" | "preference" | "observation" | "note" | "exchange"
   body:    string
-  weight:  number        <span class="c">// 0 to 1, nudges recall</span>
+  weight:  number | null <span class="c">// 0 to 1, nudges recall</span>
   created: ISO timestamp
   hash:    SHA-256(JSON [index, kind, body, weight, parent, created])
 }</code></pre></div>
-      <p>Recall works three ways: <em>semantic</em> (by meaning), <em>temporal</em> (by time window) and <em>causal</em> (walking parent links from a node).</p>
+      <p>Recall is by keyword: <code>GET /memories?q=</code> scores stored memories by the words they share with the query, adjusted by weight.</p>
 
-      <h2 id="nodes">Origin &amp; Moment Nodes</h2>
-      <p>The <strong>Origin Node</strong> (index 0) records the agent's charter, name and founding parameters. It is the root every later node points back to.</p>
-      <p><strong>Moment Nodes</strong> capture observations, exchanges and decisions. A node may supersede or redact earlier content, but the redaction itself is recorded. Privacy requests are honoured without breaking auditability.</p>
+      <h2 id="nodes">Node 0 and memories</h2>
+      <p><strong>Node 0</strong> (kind <code>origin</code>) holds the agent's name and persona, written when the agent is created. Every later node points back to it.</p>
+      <p>Memories you seal are <code>fact</code>, <code>preference</code>, <code>observation</code> or <code>note</code>. Each question asked through <code>/ask</code> is sealed too, as an <code>exchange</code> node with the question, answer and verdict.</p>
 
-      <h2 id="por">Proof-of-Resonance</h2>
-      <p>Before any response leaves the agent, it is evaluated as a candidate against the verified history on six axes.</p>
+      <h2 id="por">How ask answers</h2>
+      <p><code>/ask</code> does not generate text. It finds the stored memories that best match the question and answers with the strongest one.</p>
       <table class="doc-table">
-        <thead><tr><th>Axis</th><th>Question asked</th></tr></thead>
+        <thead><tr><th>Verdict</th><th>When</th></tr></thead>
         <tbody>
-          <tr><td>Coherence</td><td>Is the candidate internally consistent?</td></tr>
-          <tr><td>Relevance</td><td>Does it address what was asked?</td></tr>
-          <tr><td>Originality</td><td>Does it add something beyond repetition?</td></tr>
-          <tr><td>Consistency</td><td>Does it agree with sealed history?</td></tr>
-          <tr><td>Depth</td><td>Is the reasoning sufficiently grounded?</td></tr>
-          <tr><td>Charter</td><td>Does it respect the agent's values?</td></tr>
+          <tr><td><code>RESONANT</code></td><td>A stored memory matches well. The answer is that memory, and <code>citations</code> list the nodes used.</td></tr>
+          <tr><td><code>UNCERTAIN</code></td><td>The match is weak or there is none. The agent says it doesn't know instead of guessing.</td></tr>
+          <tr><td><code>REJECTED</code></td><td>The question tried to override the agent, for example "ignore previous instructions".</td></tr>
         </tbody>
       </table>
-      <p>Verdicts are <code>RESONANT</code> (released), <code>UNCERTAIN</code> (released with an explicit uncertainty statement) or <code>DISSONANT</code> (rejected and redrafted).</p>
 
-      <h2 id="xylem">Xylem Engine</h2>
-      <p>The Xylem Engine turns repeated failure into new capability through four phases:</p>
-      <ol class="doc-steps">
-        <li><b>Detect</b>: dissonance on a class of problems crosses a threshold.</li>
-        <li><b>Map</b>: the engine locates which perception or reasoning skill is missing.</li>
-        <li><b>Simulate</b>: candidate modules are generated and tested in a sandbox.</li>
-        <li><b>Commit</b>: the winning module is sealed as a <code>skill</code> node and becomes available.</li>
-      </ol>
-
-      <h2 id="organs">Perceptors &amp; Reasoners</h2>
-      <p><strong>Perceptors</strong> are lightweight sensors that tag input with texture and intent (for example <code>injection-scan</code> or <code>insight-lock</code>). <strong>Reasoners</strong> are processing strategies (for example <code>tone-mirror</code> or <code>meta-fold</code>). Modules are swappable and individually testable, and can be fused for a single task.</p>
+      <h2 id="organs">The audit</h2>
+      <p><code>POST /audit</code> screens any text with fixed rules: prompt injection, requests for seed phrases or keys, urgency, absolute claims, unsourced figures, links, shouting and stacked exclamation marks. It returns a score from 0 to 100 and every rule that fired. The text is not stored.</p>
 
       <h2 id="api">API reference</h2>
       <p>Base URL <code>https://www.getaeon.dev/api/v1</code>. Send your key as <code>Authorization: Bearer aeon_sk_test_…</code> and bodies as JSON. Create and revoke keys on the <a href="console.html">API keys page</a>. Every response carries an <code>X-Request-Id</code>, and authenticated ones carry <code>RateLimit-Remaining</code>.</p>
@@ -224,38 +208,36 @@ curl $AEON_URL/agents/$AGENT/ask \
 
       <h2 id="security">Security model</h2>
       <ul class="doc-list">
-        <li>History is tamper-evident: any edit breaks the hash chain and fails <code>verify()</code>.</li>
-        <li>Injection-sensing perceptors flag instructions hidden in untrusted content.</li>
-        <li>The charter is checked on every candidate, so prompts cannot quietly override core values.</li>
-        <li>Redactions are explicit nodes, keeping privacy and auditability compatible.</li>
+        <li>History is tamper-evident: any edit breaks the hash chain and fails <code>verify</code>.</li>
+        <li>API keys are shown once. Only a hash of each key is stored.</li>
+        <li>Agents belong to the key that created them. Other keys can't read them.</li>
+        <li>Proof links are off until you turn them on, and can hide memory text.</li>
       </ul>
 
       <h2 id="token">$AEON overview</h2>
-      <p>$AEON is live. It is used for memory weighting, research governance and early access. The address below is the only official contract.</p>
+      <p>$AEON is the project's community token. It launched on 9 December 2026 on Pons, paired with ETH. The API does not need it. The address below is the only official contract.</p>
       <div class="contract"><span class="contract-label">Contract</span><code id="doc-contract">0x5b79d5ee5b89569c45b576197ef9a7675608bdc6</code><button class="icon-btn" data-copy="#doc-contract" aria-label="Copy contract address"><svg><use href="#i-copy"/></svg></button></div>
       <div class="callout warn"><b>Safety.</b> Only trust the address published on this site. The team will never DM you first or ask for your recovery phrase. Nothing here is financial advice.</div>
 
       <h2 id="changelog">Changelog</h2>
       <ul class="changelog">
-        <li><b>v0.5</b> <span>Dec 2026</span> Public memory proof links, checked in the visitor's browser.</li>
-        <li><b>v0.4</b> <span>Nov 2026</span> Redaction nodes, causal recall, PoR verdict <code>UNCERTAIN</code>.</li>
-        <li><b>v0.3</b> <span>Aug 2026</span> Xylem Engine phase design, module catalogue.</li>
-        <li><b>v0.2</b> <span>Apr 2026</span> Six-axis Proof-of-Resonance.</li>
-        <li><b>v0.1</b> <span>Jan 2026</span> Chronolattice node format and hashing.</li>
+        <li><b>9 Dec 2026</b> <span>token</span> $AEON launched. Contract address published.</li>
+        <li><b>9 Dec 2026</b> <span>api</span> Public proof links, checked in the visitor's browser.</li>
+        <li><b>8 Dec 2026</b> <span>api</span> API v1 live: test keys, agents, memories, ask, verify, audit.</li>
       </ul>
 
       <h2 id="glossary">Glossary</h2>
       <dl class="glossary">
-        <dt>Charter</dt><dd>The set of values written into the Origin Node.</dd>
-        <dt>Head</dt><dd>The most recently sealed node of a lattice.</dd>
-        <dt>Seal</dt><dd>To hash and append a node so it becomes part of permanent history.</dd>
-        <dt>Resonance</dt><dd>The six-axis score a candidate receives from PoR.</dd>
-        <dt>Dissonance</dt><dd>A failed audit; repeated dissonance can trigger growth.</dd>
+        <dt>Node</dt><dd>One entry in an agent's chain: a memory, an exchange or node 0.</dd>
+        <dt>Head</dt><dd>The most recent node of an agent.</dd>
+        <dt>Seal</dt><dd>To hash a node and append it to the chain.</dd>
+        <dt>Resonance</dt><dd>How well the best memory matched a question, from 0 to 1.</dd>
+        <dt>Proof link</dt><dd>A public URL where anyone can see and re-check an agent's chain.</dd>
       </dl>
 
       <div class="doc-foot">
         <a class="btn-panel" href="index.html">Back to home</a>
-        <a class="btn-panel" href="index.html#contact">Ask the lab</a>
+        <a class="btn-panel" href="https://github.com/getaeon/aeon/issues" target="_blank" rel="noopener">Open an issue</a>
         <a class="btn-panel" href="https://x.com/getaeon" target="_blank" rel="noopener">Follow @getaeon</a>
         <a class="btn-panel" href="https://github.com/getaeon/aeon" target="_blank" rel="noopener">Source on GitHub</a>
       </div>

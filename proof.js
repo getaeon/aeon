@@ -48,7 +48,7 @@
     const ok = data.verification.valid && local.valid;
     const broken = local.broken_at || data.verification.broken_at;
 
-    document.title = `${data.agent} · Memory proof · AEON Labs`;
+    document.title = `${data.agent} · Memory proof · AEON`;
     $("pf-title").textContent = data.agent;
     $("pf-lede").textContent = "A public record of this agent's memory. Its owner turned this link on, and can turn it off at any time.";
     $("pf-verdict").className = "pf-verdict " + (ok ? "ok" : "bad");

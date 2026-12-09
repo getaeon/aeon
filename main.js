@@ -289,50 +289,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-/* ---------- session modal content ---------- */
-const SESSIONS = {
-  s1: { meta: "Session № 001 · 01/11/2026 · 48 min", title: "Opening Broadcast",
-    summary: "The founding lecture: why intelligence without time is brittle, and how a lattice of sealed moments gives an agent the extra dimensions it needs to judge relevance.",
-    chapters: [["00:00", "Why models forget"], ["07:40", "Time as a primitive"], ["18:15", "Anatomy of a Moment Node"], ["31:02", "Relevance from history"], ["42:30", "Q&A"]],
-    points: ["Context windows are not memory", "Ordering creates meaning", "Identity emerges from an unbroken record"] },
-  s2: { meta: "Session № 002 · 01/18/2026 · 36 min", title: "Waveform Logic Grid",
-    summary: "A walk through the grid that routes perception into reasoning, and why parallel waveforms beat a single linear pipeline for messy, real-world input.",
-    chapters: [["00:00", "Recap of the lattice"], ["05:20", "From signals to waveforms"], ["14:48", "Fusing perceptors"], ["26:10", "Failure modes"], ["32:00", "Q&A"]],
-    points: ["Perception is many small sensors", "Reasoners subscribe to waveforms", "Fusion happens per task, not globally"] },
-  s3: { meta: "Session № 003 · 03/08/2026 · 41 min", title: "Weighted Recollection",
-    summary: "How staking $AEON on remembered events changes their salience, producing stable behavioural instincts without retraining the underlying model.",
-    chapters: [["00:00", "What salience means"], ["09:30", "Weights on nodes"], ["20:05", "Behavioural priors"], ["30:45", "Governance and abuse resistance"], ["37:10", "Q&A"]],
-    points: ["Weights shape recall, not facts", "Priors become instincts", "Charter limits what weight can change"] },
-  s4: { meta: "Session № 004 · 06/21/2026 · 57 min", title: "Vesper Solves the Puzzle Set",
-    summary: "A live attempt at an abstract-reasoning puzzle that default systems failed. Vesper uses its own lattice as a self-model, branching futures and committing only the strongest path.",
-    chapters: [["00:00", "The puzzle"], ["08:12", "Why default systems fail"], ["19:40", "Branching the lattice"], ["38:25", "Resonance scoring live"], ["50:00", "Generalising the method"]],
-    points: ["Self-models make search tractable", "PoR prunes weak branches early", "The winning path is sealed for reuse"] },
-};
-const SESSION_ORDER = Object.keys(SESSIONS);
-let currentSession = null;
-function showSession(id) {
-  const s = SESSIONS[id];
-  if (!s) return;
-  currentSession = id;
-  $("#ses-meta").textContent = s.meta;
-  $("#ses-title").textContent = s.title;
-  $("#ses-summary").textContent = s.summary;
-  $("#ses-chapters").innerHTML = s.chapters.map(([t, c]) => `<li><span>${t}</span>${c}</li>`).join("");
-  $("#ses-points").innerHTML = s.points.map((p) => `<li><svg><use href="#i-check"/></svg>${p}</li>`).join("");
-  const box = $("#modal-session .modal-box");
-  if (box) box.scrollTop = 0;
-}
-document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-session]");
-  if (!b) return;
-  showSession(b.dataset.session);
-  openModal("modal-session");
-});
-$("#ses-next")?.addEventListener("click", () => {
-  const i = SESSION_ORDER.indexOf(currentSession);
-  showSession(SESSION_ORDER[(i + 1) % SESSION_ORDER.length]);
-});
-
 /* =====================================================================
    TABS
    ===================================================================== */
@@ -392,26 +348,6 @@ function setMsg(form, text, ok) {
   const m = $(".form-msg", form);
   m.textContent = text; m.className = "form-msg " + (ok ? "ok" : "err");
 }
-$("#news-form")?.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const f = e.currentTarget, input = $("#news-email", f), v = input.value.trim();
-  input.classList.toggle("is-invalid", !EMAIL_RE.test(v));
-  if (!EMAIL_RE.test(v)) return setMsg(f, "Please enter a valid email address.", false);
-  const list = JSON.parse(localStorage.getItem("nk-subscribers") || "[]");
-  if (list.includes(v)) return setMsg(f, "That address is already subscribed.", true);
-  list.push(v); localStorage.setItem("nk-subscribers", JSON.stringify(list));
-  f.reset(); setMsg(f, "You're in. The next issue goes out on the first Tuesday of the month.", true); toast("Subscribed");
-});
-$("#contact-form")?.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const f = e.currentTarget, name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim(), topic = f.topic.value;
-  const bad = { name: !name, email: !EMAIL_RE.test(email), message: msg.length < 10 };
-  Object.entries(bad).forEach(([k, v]) => f[k].classList.toggle("is-invalid", v));
-  if (bad.name || bad.email || bad.message) return setMsg(f, "Please fill in your name, a valid email and a message of at least 10 characters.", false);
-  const body = `${msg}\n\n— ${name} <${email}>`;
-  window.location.href = `mailto:hello@getaeon.dev?subject=${encodeURIComponent("[" + topic + "] Message from " + name)}&body=${encodeURIComponent(body)}`;
-  setMsg(f, "Opening your email app with the message ready to send…", true);
-});
 $$("input, textarea").forEach((i) => i.addEventListener("input", () => i.classList.remove("is-invalid")));
 
 /* =====================================================================
@@ -604,41 +540,3 @@ $$("[data-top]").forEach((b) => b.addEventListener("click", () => smoothTo(0)));
 const yearEl = $("#year"); if (yearEl) yearEl.textContent = new Date().getFullYear();
 paint(window.scrollY);
 
-/* ---------- upcoming session: local time + .ics ---------- */
-(() => {
-  const box = $("#upcoming"); if (!box) return;
-  const t = $("#up-time");
-  const start = new Date(t.getAttribute("datetime"));
-  const mins = 45;
-  try {
-    const fmt = new Intl.DateTimeFormat(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZoneName: "short" });
-    t.textContent = fmt.format(start) + " (your time)";
-  } catch (e) { /* keep UTC fallback */ }
-  if (Date.now() > start.getTime() + mins * 60000) {
-    box.classList.add("is-past");
-    $(".up-label", box).lastChild.textContent = " Recorded · № 005 · notes coming soon";
-  }
-  const stamp = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  $("[data-ics]", box).addEventListener("click", () => {
-    const end = new Date(start.getTime() + mins * 60000);
-    const ics = [
-      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//AEON Labs//Sessions//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-      "BEGIN:VEVENT",
-      "UID:session-005@getaeon.dev",
-      "DTSTAMP:" + stamp(new Date()),
-      "DTSTART:" + stamp(start),
-      "DTEND:" + stamp(end),
-      "SUMMARY:AEON Session 005 · Two agents\, one past",
-      "DESCRIPTION:Live from the AEON Labs whiteboard. What happens when two agents remember the same event differently? Stream link is sent to the newsletter an hour before.",
-      "LOCATION:Online",
-      "BEGIN:VALARM", "TRIGGER:-PT15M", "ACTION:DISPLAY", "DESCRIPTION:AEON session starts in 15 minutes", "END:VALARM",
-      "END:VEVENT", "END:VCALENDAR",
-    ].join("\r\n");
-    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-    const a = document.createElement("a");
-    a.href = url; a.download = "aeon-session-005.ics";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-    toast("Calendar file downloaded. Open it to add the session.");
-  });
-})();

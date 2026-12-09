@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Privacy policy · AEON Labs</title>
-<meta name="description" content="How AEON Labs collects, uses and protects personal data." />
-<meta property="og:title" content="Privacy policy · AEON Labs" />
-<meta property="og:description" content="How AEON Labs collects, uses and protects personal data." />
+<title>Privacy policy · AEON</title>
+<meta name="description" content="What AEON stores and why." />
+<meta property="og:title" content="Privacy policy · AEON" />
+<meta property="og:description" content="What AEON stores and why." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://getaeon.dev/privacy" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://getaeon.dev/privacy" />
-<meta property="og:site_name" content="AEON Labs" />
+<meta property="og:site_name" content="AEON" />
 <meta property="og:image" content="https://getaeon.dev/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -58,47 +58,46 @@
     <a href="index.html">Home</a>
     <a href="docs.html">Docs</a>
     <a href="console.html">API keys</a>
-    <a href="index.html#contact" class="nav-cta">Contact</a>
+    <a href="https://github.com/getaeon/aeon" class="nav-cta" target="_blank" rel="noopener">GitHub</a>
   </nav>
 </header>
 
 <main class="legal-wrap" id="legal-main">
   <article class="doc">
     <h1>Privacy policy</h1>
-    <p class="legal-meta">Effective 1 December 2026 · Version 1.2</p>
-    <p class="doc-lede">Short version: we collect as little as we can, we don't sell it, and you can ask us to delete it at any time.</p>
+    <p class="legal-meta">Effective 9 December 2026</p>
+    <p class="doc-lede">Short version: we collect very little, we don't sell any of it, and there are no ad trackers.</p>
     <nav class="legal-toc" aria-label="On this page">
-      <a href="#who">Who we are</a><a href="#what">What we collect</a><a href="#why">Why</a><a href="#keep">How long</a><a href="#share">Who we share with</a><a href="#rights">Your rights</a><a href="#changes">Changes</a>
+      <a href="#who">Who we are</a><a href="#what">What we store</a><a href="#why">Why</a><a href="#keep">How long</a><a href="#share">Services we use</a><a href="#rights">Your data</a><a href="#changes">Changes</a>
     </nav>
 
     <h2 id="who">Who we are</h2>
-    <p>This site is run by AEON Labs, an independent research lab registered in Portugal (Rua da Boavista 71, 1200-066 Lisboa). For anything in this policy, write to <a href="mailto:privacy@getaeon.dev">privacy@getaeon.dev</a>.</p>
+    <p>AEON is an open-source project. The code for this site and the API is public at <a href="https://github.com/getaeon/aeon" target="_blank" rel="noopener">getaeon/aeon</a>, so you can check everything below against it. Reach us on X at <a href="https://x.com/getaeon" target="_blank" rel="noopener">@getaeon</a>.</p>
 
-    <h2 id="what">What we collect</h2>
+    <h2 id="what">What we store</h2>
     <ul class="doc-list">
-      <li><strong>Newsletter.</strong> Your email address, and the date you subscribed.</li>
-      <li><strong>Contact form.</strong> The form opens your own email app. We only receive what you choose to send: usually your name, email and message.</li>
-      <li><strong>SDK preview.</strong> Your GitHub username and the email on your access request.</li>
-      <li><strong>Server logs.</strong> IP address, browser and the page requested. Logs are rotated after 14 days.</li>
+      <li><strong>API keys.</strong> A hash of each key, its name, scopes, expiry and creation date. The key itself is shown to you once and never stored.</li>
+      <li><strong>Agents and memories.</strong> Whatever you send to the API: agent names, personas, memories and the questions you ask. Don't send personal data you don't want stored.</li>
+      <li><strong>Rate limits.</strong> Short-lived counters keyed to your IP address, used to limit key creation and public proof requests. They expire within about a day.</li>
+      <li><strong>Your browser.</strong> The console keeps your keys and request log in your browser's local storage. That never reaches us unless you send a request.</li>
     </ul>
     <p>We don't use advertising cookies or third-party trackers. The site loads fonts from Google Fonts, which means Google can see your IP address when the page loads.</p>
 
     <h2 id="why">Why we use it</h2>
-    <p>To send the newsletter you asked for, reply to your messages, manage SDK access and keep the site running. Our legal basis is your consent (newsletter) or our legitimate interest in answering you and protecting the service (everything else).</p>
+    <p>To run the API you're calling, stop abuse, and show proof pages you chose to make public.</p>
 
     <h2 id="keep">How long we keep it</h2>
-    <p>Newsletter addresses are kept until you unsubscribe. Emails are kept for up to two years, then deleted unless there's an ongoing conversation. SDK access records are kept while your access is active plus 12 months.</p>
+    <p>Agents and memories are kept until the key that created them is revoked or expires and the data is cleared. Rate-limit counters expire on their own. A proof link stops working the moment you turn it off.</p>
 
-    <h2 id="share">Who we share it with</h2>
-    <p>Only the services we need to operate: our email provider and our hosting provider, both under data processing agreements and both inside the EU. We never sell personal data.</p>
+    <h2 id="share">Services we use</h2>
+    <p>The site and API run on Vercel. API data is stored in Upstash Redis. Both process data only to provide those services. We never sell personal data.</p>
 
-    <h2 id="rights">Your rights</h2>
-    <p>Under the GDPR you can ask to see, correct, export or delete what we hold about you, or object to how we use it. Email us and we'll reply within 30 days. You can also complain to the Portuguese data protection authority (CNPD).</p>
-    <div class="callout"><b>A note on agent memory.</b> Data you send to an AEON agent through the SDK is stored in <em>your</em> lattice, on infrastructure you control. We can't read it. Redaction nodes let you remove personal data while keeping the history auditable.</div>
+    <h2 id="rights">Your data</h2>
+    <p>You can revoke a key from the <a href="console.html">console</a> at any time and turn off any proof link. To ask about data tied to a key, message <a href="https://x.com/getaeon" target="_blank" rel="noopener">@getaeon</a> with the key's ID (never the key itself).</p>
+    <div class="callout"><b>A note on agent memory.</b> Memories are hash-chained, so a single memory can't be removed without breaking the chain. Redaction, which removes the text but keeps a record that it was removed, is the next feature we're building.</div>
 
     <h2 id="changes">Changes</h2>
-    <p>If we change this policy in a way that matters, we'll say so in the newsletter and update the date at the top. Older versions are available on request.</p>
-
+    <p>If this policy changes in a way that matters, we'll post it on <a href="https://x.com/getaeon" target="_blank" rel="noopener">@getaeon</a> and update the date at the top. Every past version is in the GitHub history.</p>
     <div class="doc-foot">
       <a class="btn-panel" href="index.html">Back to home</a>
       <a class="btn-panel" href="terms.html">Read the terms</a>

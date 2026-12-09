@@ -128,7 +128,7 @@ scripts/        local dev server
 
 ## Security
 
-Found something? Email hello@getaeon.dev with the details instead of opening a
+Found something? Send a DM to @getaeon on X with the details instead of opening a
 public issue. See [SECURITY.md](SECURITY.md).
 
 ## License

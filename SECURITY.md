@@ -4,7 +4,7 @@ If you find a way to read another key's agents, forge or recover a secret key,
 change a sealed memory without `verify` noticing, or get around rate limits,
 please tell us privately first.
 
-Email **hello@getaeon.dev** with:
+Send a DM to **@getaeon** on X with:
 
 - what you found and where (endpoint, page, file)
 - steps to reproduce
