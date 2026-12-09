@@ -280,7 +280,7 @@
       <p class="dash-none" id="log-empty">No requests yet. Try the playground above.</p>
     </section>
 
-    <div class="callout"><b>How keys are kept.</b> We store a SHA-256 hash of each secret, never the secret itself, so a lost key can't be recovered, only revoked and replaced. Test keys are free: 60 requests a minute, 20 agents and 2,000 memories per agent. Live keys with higher limits open in Q1 2027.</div>
+    <div class="callout"><b>How keys are kept.</b> We store a SHA-256 hash of each secret, never the secret itself, so a lost key can't be recovered, only rotated or revoked. Rotating gives the same key a new secret and keeps its agents; the old secret works for 60 more minutes. Test keys are free: 60 requests a minute, 20 agents and 2,000 memories per agent. Live keys with higher limits open in Q1 2027.</div>
   </div>
 </main>
 
@@ -312,9 +312,9 @@
     </div>
 
     <div class="mk-step" id="mk-reveal-step" hidden>
-      <p class="eyebrow">Key created</p>
+      <p class="eyebrow" id="mk-eyebrow">Key created</p>
       <h2>Save your key</h2>
-      <p>This is the only time we'll show it. Store it in a password manager or your server's environment variables.</p>
+      <p><span id="mk-rotated" hidden>Same key id, same agents. The old secret keeps working for 60 minutes, then stops. </span>This is the only time we'll show it. Store it in a password manager or your server's environment variables.</p>
       <div class="secret-box">
         <code id="reveal-key"></code>
         <button class="btn-primary sm" type="button" data-copy="#reveal-key"><svg><use href="#i-copy"/></svg> Copy</button>

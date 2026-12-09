@@ -149,6 +149,7 @@ async function authenticate(req, res, scope) {
   if (!validSecretShape(secret)) return fail(res, 401, "authentication_error", "invalid_api_key", "The API key is malformed. Check for missing or extra characters.");
   const key = await getJSON("key:" + sha256(secret));
   if (!key || key.revoked) return fail(res, 401, "authentication_error", "key_not_found", "This key doesn't exist or has been revoked.");
+  if (key.retires && Date.now() > key.retires) return fail(res, 401, "authentication_error", "key_rotated", "This secret was replaced by a rotation. Use the new one.");
   if (key.expires && Date.now() > key.expires) return fail(res, 401, "authentication_error", "key_expired", `This key expired on ${new Date(key.expires).toISOString().slice(0, 10)}. Create a new one.`);
   if (key.env === "live") return fail(res, 403, "permission_error", "live_mode_unavailable", "Live keys switch on in Q1 2027. Use a test key for now.");
   if (scope && !key.scopes.includes(scope)) return fail(res, 403, "permission_error", "insufficient_scope", `This key is missing the '${scope}' permission.`);

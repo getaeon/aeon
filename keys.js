@@ -63,7 +63,7 @@
         <td>${fmtDate(k.created)}</td>
         <td>${ago(k.lastUsed)}</td>
         <td class="st-cell">${status}</td>
-        <td><button class="revoke" type="button" data-revoke="${esc(k.id)}">Revoke</button></td>
+        <td class="key-acts"><button class="revoke rotate" type="button" data-rotate="${esc(k.id)}"${isExpired(k) ? " disabled" : ""}>Rotate</button><button class="revoke" type="button" data-revoke="${esc(k.id)}">Revoke</button></td>
       </tr>`;
     }).join("");
     const active = keys.filter((k) => !isExpired(k)).length;
@@ -116,6 +116,8 @@
   function openCreate() {
     $("#mk-form-step").hidden = false;
     $("#mk-reveal-step").hidden = true;
+    $("#mk-eyebrow").textContent = "Key created";
+    $("#mk-rotated").hidden = true;
     $("#key-form").reset();
     say("", true);
     openModal("modal-key");
@@ -214,6 +216,54 @@
     $$("[data-env-filter]").forEach((x) => x.classList.toggle("is-on", x === b));
     renderKeys();
   }));
+  // Rotate: new secret, same key id and agents. The old secret works 60 more minutes.
+  $("#key-rows").addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-rotate]");
+    if (!btn) return;
+    if (!btn.classList.contains("armed")) {
+      btn.classList.add("armed"); btn.textContent = "Confirm";
+      clearTimeout(btn._t);
+      btn._t = setTimeout(() => { btn.classList.remove("armed"); btn.textContent = "Rotate"; }, 4000);
+      return;
+    }
+    clearTimeout(btn._t);
+    btn.disabled = true; btn.textContent = "Rotating…";
+    const key = read(KEYS).find((k) => k.id === btn.dataset.rotate);
+    const t0 = performance.now();
+    let r, j;
+    try {
+      r = await fetch(API + "/keys/rotate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: key.id, revoke_token: key.revokeToken, grace_minutes: 60 }),
+      });
+      j = await r.json();
+    } catch (err) {
+      btn.disabled = false; btn.classList.remove("armed"); btn.textContent = "Rotate";
+      return notify("Couldn't reach the API. The key wasn't changed.");
+    }
+    logRequest({ method: "POST", path: "/api/keys/rotate", status: r.status, ms: Math.round(performance.now() - t0), key: key.name, id: r.headers.get("X-Request-Id") });
+    if (!r.ok) {
+      btn.disabled = false; btn.classList.remove("armed"); btn.textContent = "Rotate";
+      renderAll();
+      return notify((j.error && j.error.message) || "Couldn't rotate the key.");
+    }
+    const keys = read(KEYS);
+    const k = keys.find((x) => x.id === key.id);
+    k.last4 = j.last4; k.revokeToken = j.revoke_token; k.lastUsed = 0;
+    write(KEYS, keys);
+    lastSecret = j.secret;
+    renderAll();
+    $("#mk-form-step").hidden = true;
+    $("#mk-reveal-step").hidden = false;
+    $("#mk-eyebrow").textContent = "Key rotated";
+    $("#mk-rotated").hidden = false;
+    $("#reveal-key").textContent = j.secret;
+    $("#ack").checked = false;
+    $("#reveal-done").disabled = true;
+    setSnip("curl");
+    openModal("modal-key");
+  });
   $("#key-rows").addEventListener("click", async (e) => {
     const btn = e.target.closest("[data-revoke]");
     if (!btn) return;

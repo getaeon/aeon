@@ -437,6 +437,10 @@ body.modal-open { overflow: hidden; }
 .revoke { padding: .4rem .8rem; border-radius: 8px; border: 1px solid var(--keyline); background: none; color: var(--chalk-dim); font-family: var(--f-ui); font-size: .82rem; cursor: pointer; white-space: nowrap; transition: all .3s var(--ease); }
 .revoke:hover { border-color: #ff8f8f; color: #ff8f8f; }
 .revoke.armed { background: #ff8f8f; border-color: #ff8f8f; color: var(--void); }
+.key-acts { display: flex; gap: .4rem; }
+.revoke.rotate:hover { border-color: #6fd6c4; color: #6fd6c4; }
+.revoke.rotate.armed { background: #6fd6c4; border-color: #6fd6c4; color: var(--void); }
+.revoke:disabled { opacity: .4; cursor: default; }
 .key-empty { padding: 1.2rem; border: 1px dashed var(--keyline); border-radius: 12px; text-align: center; color: var(--muted); }
 .key-empty[hidden] { display: none; }
 @media (max-width: 640px) { .key-form { grid-template-columns: 1fr; } }

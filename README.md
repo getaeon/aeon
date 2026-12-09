@@ -54,6 +54,7 @@ curl $AEON_URL/me -H "Authorization: Bearer $AEON_API_KEY"
 | `POST` | `/agents/:name/redact` | `agents:write` | Remove a memory's text `{ id, reason? }`, keep its hash |
 | `GET` | `/api/proof/:id` | public | The chain behind a proof link, no key needed |
 | `POST` | `/audit` | `audit:run` | Screen text for injection and other red flags |
+| `POST` | `/api/keys/rotate` | revoke token | New secret for the same key `{ id, revoke_token, grace_minutes? }`, agents stay |
 
 Full reference, error codes and limits: [getaeon.dev/docs](https://getaeon.dev/docs).
 
@@ -113,6 +114,7 @@ Without a database every API route answers `503 storage_not_configured`.
 api/            serverless functions
   _lib.js       storage, auth, rate limits, hashing
   keys.js       create and revoke keys
+  keys/rotate.js  swap a key's secret, keep its agents
   v1/           the public API
   proof/        public proof links, no key needed
 index.html      landing page

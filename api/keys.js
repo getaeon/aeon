@@ -1,5 +1,6 @@
 // POST   /api/keys  create a test key (no account needed, rate-limited per IP)
 // DELETE /api/keys  revoke a key with { id, revoke_token }
+// POST   /api/keys/rotate  swap the secret, see keys/rotate.js
 const L = require("./_lib");
 
 const SCOPES = ["agents:read", "agents:write", "audit:run"];
@@ -22,6 +23,7 @@ module.exports = L.route(["POST", "DELETE"], async (req, res, b) => {
       key.revoked = true;
       key.revokedAt = new Date().toISOString();
       await L.setJSON("key:" + hash, key);
+      if (key.prevHash) await L.redis("DEL", "key:" + key.prevHash); // old secret still in its rotation grace window
     }
     return L.send(res, 200, { id: key.id, object: "api_key", revoked: true, revoked_at: key.revokedAt });
   }

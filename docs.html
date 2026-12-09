@@ -176,7 +176,7 @@ curl $AEON_URL/agents/$AGENT/ask \
       <p><code>POST /audit</code> screens any text with fixed rules: prompt injection, requests for seed phrases or keys, urgency, absolute claims, unsourced figures, links, shouting and stacked exclamation marks. It returns a score from 0 to 100 and every rule that fired. The text is not stored.</p>
 
       <h2 id="api">API reference</h2>
-      <p>Base URL <code>https://www.getaeon.dev/api/v1</code>. Send your key as <code>Authorization: Bearer aeon_sk_test_…</code> and bodies as JSON. Create and revoke keys on the <a href="console.html">API keys page</a>. Every response carries an <code>X-Request-Id</code>, and authenticated ones carry <code>RateLimit-Remaining</code>.</p>
+      <p>Base URL <code>https://www.getaeon.dev/api/v1</code>. Send your key as <code>Authorization: Bearer aeon_sk_test_…</code> and bodies as JSON. Create, rotate and revoke keys on the <a href="console.html">API keys page</a>. Every response carries an <code>X-Request-Id</code>, and authenticated ones carry <code>RateLimit-Remaining</code>.</p>
       <div class="api">
         <div class="api-item"><code class="sig">GET /me</code><p>The key you're using: name, scopes, expiry and how many agents it holds.</p></div>
         <div class="api-item"><code class="sig">POST /agents · agents:write</code><p>Body <code>{ name, persona? }</code>. Name is 2 to 40 letters, numbers, <code>-</code> or <code>_</code>. Returns the agent and its node 0. <code>409</code> if the name is taken.</p></div>
@@ -187,6 +187,7 @@ curl $AEON_URL/agents/$AGENT/ask \
         <div class="api-item"><code class="sig">GET /agents/:name/verify · agents:read</code><p>Recomputes every hash. Returns <code>valid</code>, and if not, <code>broken_at</code> with the reason.</p></div>
         <div class="api-item" id="share"><code class="sig">POST /agents/:name/share · agents:write</code><p>Body <code>{ bodies? }</code>. Returns a public <code>url</code> like <code>getaeon.dev/proof.html?id=prf_…</code> that anyone can open without a key. The page shows the chain and checks every hash again in the visitor's browser. With <code>bodies: false</code> it shows kinds, hashes and links but not the text. <code>GET</code> shows the current link; <code>DELETE</code> turns it off and the old URL stops working.</p></div>
         <div class="api-item"><code class="sig">GET /api/proof/:id · public</code><p>The JSON behind a proof page: the agent's nodes and a fresh <code>verification</code>. No key needed. Returns 404 once the owner turns the link off.</p></div>
+        <div class="api-item" id="rotate"><code class="sig">POST /api/keys/rotate · revoke token</code><p>Body <code>{ id, revoke_token, grace_minutes? }</code>. Gives the key a new secret and a new revoke token. The key id, its agents, scopes and expiry stay the same. The old secret keeps working for <code>grace_minutes</code> (0, 15, 60 or 1440, default 60) so running agents can switch, then answers <code>401 key_rotated</code>. The old revoke token stops at once. Revoking the key also ends any grace window.</p></div>
         <div class="api-item" id="redact"><code class="sig">POST /agents/:name/redact · agents:write</code><p>Body <code>{ id, reason? }</code>. Removes the text of a memory or exchange and of any answer that quoted it. Returns the <code>redacted</code> ids and the sealed <code>note</code>. Node 0 can't be redacted. <code>409</code> if it already was. The reason is public on a proof link, so don't put the removed text in it.</p></div>
         <div class="api-item"><code class="sig">POST /audit · audit:run</code><p>Body <code>{ text }</code>. Rule-based screening for injection, requests for secrets, urgency, absolute claims and unsourced figures. Returns <code>score</code> (0 to 100), <code>verdict</code> and each finding. Nothing is stored.</p></div>
       </div>
@@ -200,7 +201,7 @@ curl $AEON_URL/agents/$AGENT/ask \
           <tr><td>400</td><td><code>invalid_json</code>, <code>missing_body</code>, <code>bad_name</code>…</td><td>The request is malformed. The message says which field.</td></tr>
           <tr><td>401</td><td><code>missing_api_key</code></td><td>No <code>Authorization</code> header.</td></tr>
           <tr><td>401</td><td><code>invalid_api_key</code></td><td>The key's checksum fails, usually a copy-paste mistake.</td></tr>
-          <tr><td>401</td><td><code>key_not_found</code>, <code>key_expired</code></td><td>Revoked, never existed, or past its expiry date.</td></tr>
+          <tr><td>401</td><td><code>key_not_found</code>, <code>key_expired</code>, <code>key_rotated</code></td><td>Revoked, never existed, past its expiry date, or an old secret after its rotation grace window.</td></tr>
           <tr><td>403</td><td><code>insufficient_scope</code></td><td>The key lacks the permission this endpoint needs.</td></tr>
           <tr><td>403</td><td><code>agent_limit</code>, <code>lattice_full</code></td><td>The key already holds 20 agents, or the agent has 2,000 nodes.</td></tr>
           <tr><td>404</td><td><code>agent_not_found</code>, <code>node_not_found</code></td><td>No agent with that name under this key, or no node with that id.</td></tr>
@@ -226,6 +227,7 @@ curl $AEON_URL/agents/$AGENT/ask \
 
       <h2 id="changelog">Changelog</h2>
       <ul class="changelog">
+        <li><b>10 Dec 2026</b> <span>api</span> Key rotation: new secret, same key and agents, with a grace window for the old one.</li>
         <li><b>9 Dec 2026</b> <span>api</span> Redaction: remove a memory's text, keep its hash and a record of the removal.</li>
         <li><b>9 Dec 2026</b> <span>token</span> $AEON launched. Contract address published.</li>
         <li><b>9 Dec 2026</b> <span>api</span> Public proof links, checked in the visitor's browser.</li>
