@@ -19,6 +19,17 @@ nothing in the record covers the question, it says so.
 This repository is the whole thing: the website, the developer console and the
 API behind it.
 
+## $AEON
+
+```
+0x5b79d5ee5b89569c45b576197ef9a7675608bdc6
+```
+
+This is the only official contract address. It is also posted on
+[getaeon.dev](https://getaeon.dev) and by [@getaeon](https://x.com/getaeon).
+Copycat tokens reuse the ticker, so search by the full address, not the name.
+We never DM anyone first.
+
 ## Try the API
 
 Make a free test key at [getaeon.dev/console](https://getaeon.dev/console), then:

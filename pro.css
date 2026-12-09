@@ -723,3 +723,7 @@ html, body { overflow-x: clip; }
 @media (max-width: 1279px) { .head-social { order: 0; margin-left: auto; gap: .35rem; } }
 @media (max-width: 420px) { .head-social { gap: .2rem; } }
 @media (max-width: 1279px) { .legal-page .head-social { order: 9; margin-left: 0; } .legal-page .site-header .site-nav { margin-left: auto; } }
+
+/* hero contract address */
+.hero-ca { max-width: 34rem; margin: 1.4rem 0 .2rem; }
+.hero-ca code { overflow: visible; text-overflow: clip; }
