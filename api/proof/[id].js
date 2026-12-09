@@ -29,9 +29,10 @@ module.exports = L.route(["GET"], async (req, res) => {
     bodies: p.bodies,
     nodes: nodes.map((n) => {
       const out = { id: n.id, index: n.index, kind: n.kind, parent: n.parent, created: n.created, hash: n.hash };
-      if (p.bodies) { out.body = n.body; out.weight = n.weight ?? null; }
+      if (n.redacted) out.redacted = n.redacted;
+      else if (p.bodies) { out.body = n.body; out.weight = n.weight ?? null; }
       return out;
     }),
-    verification: { valid: chk.valid, nodes: nodes.length, head: nodes.length ? nodes[nodes.length - 1].hash : null, broken_at: chk.broken_at, reason: chk.reason, checked: new Date().toISOString() },
+    verification: { valid: chk.valid, nodes: nodes.length, head: nodes.length ? nodes[nodes.length - 1].hash : null, broken_at: chk.broken_at, reason: chk.reason, redacted: chk.redacted, checked: new Date().toISOString() },
   });
 });

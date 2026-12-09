@@ -17,6 +17,7 @@ module.exports = L.route(["GET"], async (req, res) => {
     head: nodes.length ? nodes[nodes.length - 1].hash : null,
     broken_at: chk.broken_at,
     reason: chk.reason,
+    redacted: chk.redacted,
     checked: new Date().toISOString(),
   });
 });

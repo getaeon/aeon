@@ -167,6 +167,13 @@
               <td><button class="btn-ghost-sm" type="button" data-try="share">Try</button></td>
             </tr>
             <tr>
+              <td><b>Remove a memory's text</b></td>
+              <td>Deletes the text of one memory, and of any answer that quoted it, but keeps the hashes so the chain still verifies. The removal is sealed as a new node, so the record shows what was removed and when.</td>
+              <td><span class="meth post">POST</span> <code>/api/v1/agents/:name/redact</code></td>
+              <td><code class="scope">agents:write</code></td>
+              <td><button class="btn-ghost-sm" type="button" data-try="redact">Try</button></td>
+            </tr>
+            <tr>
               <td><b>Check text before you trust it</b></td>
               <td>Screens any text for prompt injection, requests for secrets, pressure tactics and unsourced figures. Returns a score and each rule that fired. Nothing is stored.</td>
               <td><span class="meth post">POST</span> <code>/api/v1/audit</code></td>
@@ -221,6 +228,7 @@
               <option value="ask">Ask the agent</option>
               <option value="verify">Verify the chain</option>
               <option value="share">Share a public proof</option>
+                <option value="redact">Redact a memory</option>
               <option value="audit">Check text</option>
             </select>
             <button class="btn-primary" type="submit" id="pg-send"><svg><use href="#i-play"/></svg> Send</button>

@@ -261,6 +261,7 @@
     ask: { method: "POST", path: "/v1/agents/{agent}/ask", scope: "agents:write", body: { question: "" } },
     verify: { method: "GET", path: "/v1/agents/{agent}/verify", scope: "agents:read" },
     share: { method: "POST", path: "/v1/agents/{agent}/share", scope: "agents:write", body: { bodies: true } },
+    redact: { method: "POST", path: "/v1/agents/{agent}/redact", scope: "agents:write", body: { id: "", reason: "" } },
     audit: { method: "POST", path: "/v1/audit", scope: "audit:run", body: { text: "" } },
   };
   const agentName = () => $("#pg-agent").value.trim();

@@ -33,6 +33,7 @@ function memRedis([cmd, k, ...a]) {
     case "EXPIRE": if (has) mem.exp.set(k, Date.now() + Number(a[0]) * 1000); return has ? 1 : 0;
     case "TTL": return has ? Math.ceil(((mem.exp.get(k) || 0) - Date.now()) / 1000) : -2;
     case "RPUSH": { const l = has ? mem.kv.get(k) : []; l.push(...a.map(String)); mem.kv.set(k, l); return l.length; }
+    case "LSET": { if (!has) throw new Error("ERR no such key"); const l = mem.kv.get(k); const i = Number(a[0]); if (i < 0 || i >= l.length) throw new Error("ERR index out of range"); l[i] = String(a[1]); return "OK"; }
     case "LLEN": return has ? mem.kv.get(k).length : 0;
     case "LRANGE": { if (!has) return []; const l = mem.kv.get(k); const s = Number(a[0]); let e = Number(a[1]); if (e < 0) e = l.length + e; return l.slice(s < 0 ? Math.max(0, l.length + s) : s, e + 1); }
     case "SADD": { const s = has ? mem.kv.get(k) : new Set(); let n = 0; a.forEach((v) => { if (!s.has(v)) { s.add(v); n++; } }); mem.kv.set(k, s); return n; }
@@ -193,15 +194,20 @@ async function appendNode(agent, kind, payload) {
 }
 // Walks the chain from the origin: every parent must match the previous hash,
 // and every hash must match its own contents.
+// A redacted node has lost its text, so its own hash can't be recomputed. Its
+// parent link is still checked, and the next node's hash covers its hash, so it
+// can't be swapped out. The last node is never redacted: a redaction note follows.
 function checkChain(nodes) {
-  let parent = "0".repeat(64);
+  let parent = "0".repeat(64), redacted = 0;
   for (const n of nodes) {
-    const expect = sha256(JSON.stringify([n.index, n.kind, n.body, n.weight ?? null, n.parent, n.created]));
-    if (n.parent !== parent) return { valid: false, broken_at: n.id, reason: "parent_mismatch" };
-    if (n.hash !== expect) return { valid: false, broken_at: n.id, reason: "hash_mismatch" };
+    if (n.parent !== parent) return { valid: false, broken_at: n.id, reason: "parent_mismatch", redacted };
+    if (n.redacted) redacted++;
+    else if (n.hash !== sha256(JSON.stringify([n.index, n.kind, n.body, n.weight ?? null, n.parent, n.created]))) return { valid: false, broken_at: n.id, reason: "hash_mismatch", redacted };
     parent = n.hash;
   }
-  return { valid: true, broken_at: null, reason: null };
+  const last = nodes[nodes.length - 1];
+  if (last && last.redacted) return { valid: false, broken_at: last.id, reason: "redacted_head", redacted };
+  return { valid: true, broken_at: null, reason: null, redacted };
 }
 async function allNodes(agent) {
   return (await redis("LRANGE", nodesKey(agent.id), 0, -1)).map((s) => JSON.parse(s));
@@ -230,7 +236,7 @@ const MEMORY_KINDS = ["observation", "fact", "preference", "note"];
 // Scores memory nodes against a query: stemmed term overlap, rarer terms count more,
 // then nudged by the weight the memory was sealed with.
 function rank(nodes, query) {
-  const pool = nodes.filter((n) => n.kind === "origin" || MEMORY_KINDS.includes(n.kind));
+  const pool = nodes.filter((n) => !n.redacted && (n.kind === "origin" || MEMORY_KINDS.includes(n.kind)));
   const q = [...new Set(tokens(query).map(stem))];
   if (!q.length || !pool.length) return [];
   const docs = pool.map((n) => new Set(tokens(n.body).map(stem)));

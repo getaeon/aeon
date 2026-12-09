@@ -761,3 +761,5 @@ html, body { overflow-x: clip; }
 .pf-hash { margin: .3rem 0 0; font-size: .78rem; color: var(--muted); overflow-wrap: anywhere; }
 .pf-hash code { font-size: .78rem; margin-right: .6rem; }
 @media (max-width: 560px) { .pf-open-row { flex-direction: column; } }
+
+.pf-redacted { font-style: italic; color: var(--muted, #8a90a8); }

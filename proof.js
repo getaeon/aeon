@@ -17,12 +17,14 @@
     let parent = ZERO;
     for (const n of nodes) {
       if (n.parent !== parent) return { valid: false, broken_at: n.id, reason: "parent_mismatch" };
-      if (withBodies) {
+      if (withBodies && !n.redacted) {
         const h = await sha256(JSON.stringify([n.index, n.kind, n.body, n.weight ?? null, n.parent, n.created]));
         if (h !== n.hash) return { valid: false, broken_at: n.id, reason: "hash_mismatch" };
       }
       parent = n.hash;
     }
+    const last = nodes[nodes.length - 1];
+    if (last && last.redacted) return { valid: false, broken_at: last.id, reason: "redacted_head" };
     return { valid: true, broken_at: null, reason: null };
   }
 
@@ -54,7 +56,7 @@
     $("pf-verdict").className = "pf-verdict " + (ok ? "ok" : "bad");
     $("pf-verdict-title").textContent = ok ? "Chain intact" : "Chain broken at " + broken;
     $("pf-verdict-sub").textContent = ok
-      ? ` · ${data.nodes.length} entries, every link matches`
+      ? ` · ${data.nodes.length} entries, every link matches` + (data.verification.redacted ? `, ${data.verification.redacted} redacted` : "")
       : ` · ${(local.reason || data.verification.reason || "").replace("_", " ")}`;
     $("pf-agent").textContent = data.agent;
     $("pf-count").textContent = String(data.nodes.length);
@@ -79,7 +81,12 @@
       top.children[2].textContent = fmt(n.created);
       top.children[2].dateTime = n.created;
       li.appendChild(top);
-      if (data.bodies && n.body) {
+      if (n.redacted) {
+        const p = document.createElement("p");
+        p.className = "pf-body pf-redacted";
+        p.textContent = "Text removed by the owner (" + n.redacted.by + "). The hash stays, so the chain still checks.";
+        li.appendChild(p);
+      } else if (data.bodies && n.body) {
         const p = document.createElement("p");
         p.className = "pf-body";
         p.textContent = n.body;

@@ -267,6 +267,7 @@ hash = sha256([index, kind, body,
             <li><svg><use href="#i-check"/></svg> Turn on a public proof link anyone can open, no key needed</li>
             <li><svg><use href="#i-check"/></svg> The proof page re-checks every hash in the visitor's browser</li>
             <li><svg><use href="#i-check"/></svg> Share hashes only if the text is private, and turn it off any time</li>
+            <li><svg><use href="#i-check"/></svg> Redact a memory's text and the chain still verifies</li>
           </ul>
           <a class="text-link" href="docs.html#share">How proof links work <svg><use href="#i-arrow"/></svg></a>
         </div>
@@ -391,7 +392,7 @@ hash = sha256([index, kind, body,
     <div class="faq reveal">
       <details><summary>Is AEON a language model?</summary><p>No. It's an API that stores an agent's memories and answers from them. The answer is the stored memory that best matches the question, not generated text, so it can't invent anything that wasn't stored.</p></details>
       <details><summary>What does "hash-chained" mean here?</summary><p>Every memory is stored with a SHA-256 hash of its own contents plus the hash of the memory before it. Change one old memory and its hash no longer matches, so verify points to exactly where.</p></details>
-      <details><summary>Can memories be deleted?</summary><p>Not one by one yet, because that would break the chain. You can turn off a public proof link at any time. Redaction, which removes the text but keeps the record that something was removed, is the next feature we're building.</p></details>
+      <details><summary>Can memories be deleted?</summary><p>Yes, with redaction. <code>POST /redact</code> removes a memory's text, and the text of any answer that quoted it, but keeps the hash so the chain still verifies. A new node records what was removed and when.</p></details>
       <details><summary>Does the API cost anything?</summary><p>Test keys are free, with 60 requests a minute, 20 agents and 2,000 memories per agent. Live keys aren't available yet.</p></details>
       <details><summary>Do I need $AEON to use the API?</summary><p>No. The API works with a free test key. $AEON is the project's community token.</p></details>
       <details><summary>Is it open source?</summary><p>Yes. The site, the console and the API are all in <a href="https://github.com/getaeon/aeon" target="_blank" rel="noopener">getaeon/aeon</a> under the MIT licence.</p></details>

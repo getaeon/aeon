@@ -51,6 +51,7 @@ curl $AEON_URL/me -H "Authorization: Bearer $AEON_API_KEY"
 | `POST` | `/agents/:name/ask` | `agents:write` | Ask `{ question }`, get an answer with citations |
 | `GET` | `/agents/:name/verify` | `agents:read` | Recompute every hash in the record |
 | `POST` | `/agents/:name/share` | `agents:write` | Make a public proof link `{ bodies? }`; `DELETE` turns it off |
+| `POST` | `/agents/:name/redact` | `agents:write` | Remove a memory's text `{ id, reason? }`, keep its hash |
 | `GET` | `/api/proof/:id` | public | The chain behind a proof link, no key needed |
 | `POST` | `/audit` | `audit:run` | Screen text for injection and other red flags |
 
