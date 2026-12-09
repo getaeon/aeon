@@ -198,6 +198,8 @@ curl $AEON_URL/agents/$AGENT/ask \
         <div class="api-item"><code class="sig">GET /agents/:name/memories?q=&amp;limit= · agents:read</code><p>With <code>q</code>, returns the closest memories with a <code>score</code> and the words that <code>matched</code>. Without it, the newest memories. <code>limit</code> is 1 to 50.</p></div>
         <div class="api-item"><code class="sig">POST /agents/:name/ask · agents:write</code><p>Body <code>{ question }</code>. Returns <code>answer</code>, <code>verdict</code>, <code>resonance</code> and <code>citations</code>. <code>RESONANT</code> means a sealed memory answers it; <code>UNCERTAIN</code> means a weak match or none; <code>REJECTED</code> means the question tried to override the agent.</p></div>
         <div class="api-item"><code class="sig">GET /agents/:name/verify · agents:read</code><p>Recomputes every hash. Returns <code>valid</code>, and if not, <code>broken_at</code> with the reason.</p></div>
+        <div class="api-item" id="share"><code class="sig">POST /agents/:name/share · agents:write</code><p>Body <code>{ bodies? }</code>. Returns a public <code>url</code> like <code>getaeon.dev/proof.html?id=prf_…</code> that anyone can open without a key. The page shows the chain and checks every hash again in the visitor's browser. With <code>bodies: false</code> it shows kinds, hashes and links but not the text. <code>GET</code> shows the current link; <code>DELETE</code> turns it off and the old URL stops working.</p></div>
+        <div class="api-item"><code class="sig">GET /api/proof/:id · public</code><p>The JSON behind a proof page: the agent's nodes and a fresh <code>verification</code>. No key needed. Returns 404 once the owner turns the link off.</p></div>
         <div class="api-item"><code class="sig">POST /audit · audit:run</code><p>Body <code>{ text }</code>. Rule-based screening for injection, requests for secrets, urgency, absolute claims and unsourced figures. Returns <code>score</code> (0 to 100), <code>verdict</code> and each finding. Nothing is stored.</p></div>
       </div>
       <p>Test keys get 60 requests a minute, 20 agents and 2,000 nodes per agent. Agents belong to the key that created them.</p>
@@ -235,6 +237,7 @@ curl $AEON_URL/agents/$AGENT/ask \
 
       <h2 id="changelog">Changelog</h2>
       <ul class="changelog">
+        <li><b>v0.5</b> <span>Dec 2026</span> Public memory proof links, checked in the visitor's browser.</li>
         <li><b>v0.4</b> <span>Nov 2026</span> Redaction nodes, causal recall, PoR verdict <code>UNCERTAIN</code>.</li>
         <li><b>v0.3</b> <span>Aug 2026</span> Xylem Engine phase design, module catalogue.</li>
         <li><b>v0.2</b> <span>Apr 2026</span> Six-axis Proof-of-Resonance.</li>

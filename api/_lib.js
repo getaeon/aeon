@@ -191,6 +191,18 @@ async function appendNode(agent, kind, payload) {
   await setJSON(agent._key, stripPrivate(agent, true));
   return node;
 }
+// Walks the chain from the origin: every parent must match the previous hash,
+// and every hash must match its own contents.
+function checkChain(nodes) {
+  let parent = "0".repeat(64);
+  for (const n of nodes) {
+    const expect = sha256(JSON.stringify([n.index, n.kind, n.body, n.weight ?? null, n.parent, n.created]));
+    if (n.parent !== parent) return { valid: false, broken_at: n.id, reason: "parent_mismatch" };
+    if (n.hash !== expect) return { valid: false, broken_at: n.id, reason: "hash_mismatch" };
+    parent = n.hash;
+  }
+  return { valid: true, broken_at: null, reason: null };
+}
 async function allNodes(agent) {
   return (await redis("LRANGE", nodesKey(agent.id), 0, -1)).map((s) => JSON.parse(s));
 }
@@ -244,6 +256,6 @@ function rank(nodes, query) {
 module.exports = {
   MEMORY_KINDS, rank,
   LIMITS, redis, getJSON, setJSON, storageReady, rand, sha256, newSecret, validSecretShape,
-  route, send, fail, authenticate, NAME_RE, agentKey, nodesKey, sealNode, appendNode, allNodes,
+  route, send, fail, authenticate, NAME_RE, agentKey, nodesKey, sealNode, appendNode, allNodes, checkChain,
   stripPrivate, loadAgent, tokens, stem,
 };

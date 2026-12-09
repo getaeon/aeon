@@ -16,6 +16,8 @@ function findFn(parts) {
     const p = parts[i], last = i === parts.length - 1;
     if (last && fs.existsSync(path.join(dir, p + ".js"))) return { file: path.join(dir, p + ".js"), query };
     if (fs.existsSync(path.join(dir, p)) && fs.statSync(path.join(dir, p)).isDirectory()) { dir = path.join(dir, p); continue; }
+    const dynFile = last && fs.readdirSync(dir).find((f) => /^\[.+\]\.js$/.test(f));
+    if (dynFile) { query[dynFile.slice(1, -4)] = decodeURIComponent(p); return { file: path.join(dir, dynFile), query }; }
     const dyn = fs.readdirSync(dir).find((f) => /^\[.+\]$/.test(f));
     if (!dyn) return null;
     query[dyn.slice(1, -1)] = decodeURIComponent(p);

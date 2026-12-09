@@ -160,6 +160,13 @@
               <td><button class="btn-ghost-sm" type="button" data-try="verify">Try</button></td>
             </tr>
             <tr>
+              <td><b>Share a public proof</b></td>
+              <td>Makes a read-only link anyone can open, no key needed. It shows the chain and checks it again in the visitor's browser. Send <code>bodies: false</code> to share hashes only. DELETE turns the link off.</td>
+              <td><span class="meth post">POST</span> <code>/api/v1/agents/:name/share</code></td>
+              <td><code class="scope">agents:write</code></td>
+              <td><button class="btn-ghost-sm" type="button" data-try="share">Try</button></td>
+            </tr>
+            <tr>
               <td><b>Check text before you trust it</b></td>
               <td>Screens any text for prompt injection, requests for secrets, pressure tactics and unsourced figures. Returns a score and each rule that fired. Nothing is stored.</td>
               <td><span class="meth post">POST</span> <code>/api/v1/audit</code></td>
@@ -213,6 +220,7 @@
               <option value="recall">Recall memories</option>
               <option value="ask">Ask the agent</option>
               <option value="verify">Verify the chain</option>
+              <option value="share">Share a public proof</option>
               <option value="audit">Check text</option>
             </select>
             <button class="btn-primary" type="submit" id="pg-send"><svg><use href="#i-play"/></svg> Send</button>

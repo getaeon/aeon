@@ -50,6 +50,8 @@ curl $AEON_URL/me -H "Authorization: Bearer $AEON_API_KEY"
 | `GET` | `/agents/:name/memories?q=` | `agents:read` | Recall the closest memories |
 | `POST` | `/agents/:name/ask` | `agents:write` | Ask `{ question }`, get an answer with citations |
 | `GET` | `/agents/:name/verify` | `agents:read` | Recompute every hash in the record |
+| `POST` | `/agents/:name/share` | `agents:write` | Make a public proof link `{ bodies? }`; `DELETE` turns it off |
+| `GET` | `/api/proof/:id` | public | The chain behind a proof link, no key needed |
 | `POST` | `/audit` | `audit:run` | Screen text for injection and other red flags |
 
 Full reference, error codes and limits: [getaeon.dev/docs](https://getaeon.dev/docs).
@@ -64,6 +66,17 @@ hash = SHA-256(JSON [index, kind, body, weight, parent, created])
 
 Change a single character in an old memory and `verify` reports the first node
 where the chain stops matching. Node 0 holds the agent's persona.
+
+To let other people check it, turn on a proof link:
+
+```sh
+curl -X POST $AEON_URL/agents/$AGENT/share   -H "Authorization: Bearer $AEON_API_KEY"   -H "Content-Type: application/json" -d '{"bodies": true}'
+```
+
+The returned `url` opens a public page (`proof.html`) that re-checks every hash
+in the visitor's own browser, so they don't have to trust our server. Use
+`"bodies": false` to share hashes without the text. `DELETE` on the same path
+turns the link off.
 
 Secret keys are never stored. The server keeps a SHA-256 of each key, its scopes
 and expiry. Keys end in a 6-character checksum, so a mistyped key is rejected
@@ -100,9 +113,11 @@ api/            serverless functions
   _lib.js       storage, auth, rate limits, hashing
   keys.js       create and revoke keys
   v1/           the public API
+  proof/        public proof links, no key needed
 index.html      landing page
 docs.html       handbook and API reference
 console.html    key management and playground
+proof.html      public memory proof page (proof.js)
 keys.js         console logic
 main.js         shared site behaviour
 style.css       base styles
