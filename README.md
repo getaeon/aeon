@@ -51,6 +51,7 @@ curl $AEON_URL/me -H "Authorization: Bearer $AEON_API_KEY"
 | `POST` | `/agents/:name/ask` | `agents:write` | Ask `{ question }`, get an answer with citations |
 | `GET` | `/agents/:name/verify` | `agents:read` | Recompute every hash in the record |
 | `POST` | `/agents/:name/share` | `agents:write` | Make a public proof link `{ bodies? }`; `DELETE` turns it off |
+| `GET` | `/agents/:name/export` | `agents:read` | The whole record as one JSON file, `?download=1` to save it |
 | `POST` | `/agents/:name/redact` | `agents:write` | Remove a memory's text `{ id, reason? }`, keep its hash |
 | `GET` | `/api/proof/:id` | public | The chain behind a proof link, no key needed |
 | `POST` | `/audit` | `audit:run` | Screen text for injection and other red flags |
@@ -117,6 +118,8 @@ api/            serverless functions
   keys/rotate.js  swap a key's secret, keep its agents
   v1/           the public API
   proof/        public proof links, no key needed
+tools/
+  verify-export.js  check an export offline: node tools/verify-export.js file.json
 index.html      landing page
 docs.html       handbook and API reference
 console.html    key management and playground

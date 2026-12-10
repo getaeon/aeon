@@ -160,6 +160,13 @@
               <td><button class="btn-ghost-sm" type="button" data-try="verify">Try</button></td>
             </tr>
             <tr>
+              <td><b>Take the record with you</b></td>
+              <td>Downloads the agent's whole chain as one JSON file. Check it on your own machine with <code>tools/verify-export.js</code>, no key and no trust in our server.</td>
+              <td><span class="meth get">GET</span> <code>/api/v1/agents/:name/export</code></td>
+              <td><code class="scope">agents:read</code></td>
+              <td><button class="btn-ghost-sm" type="button" data-try="export">Try</button></td>
+            </tr>
+            <tr>
               <td><b>Share a public proof</b></td>
               <td>Makes a read-only link anyone can open, no key needed. It shows the chain and checks it again in the visitor's browser. Send <code>bodies: false</code> to share hashes only. DELETE turns the link off.</td>
               <td><span class="meth post">POST</span> <code>/api/v1/agents/:name/share</code></td>
@@ -227,6 +234,7 @@
               <option value="recall">Recall memories</option>
               <option value="ask">Ask the agent</option>
               <option value="verify">Verify the chain</option>
+              <option value="export">Export the record</option>
               <option value="share">Share a public proof</option>
                 <option value="redact">Redact a memory</option>
               <option value="audit">Check text</option>
