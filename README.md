@@ -49,7 +49,7 @@ curl $AEON_URL/me -H "Authorization: Bearer $AEON_API_KEY"
 | `POST` | `/agents/:name/memories` | `agents:write` | Seal a memory `{ body, kind?, weight? }` |
 | `GET` | `/agents/:name/memories?q=` | `agents:read` | Recall the closest memories |
 | `POST` | `/agents/:name/ask` | `agents:write` | Ask `{ question }`, get an answer with citations |
-| `GET` | `/agents/:name/verify` | `agents:read` | Recompute every hash in the record |
+| `GET` | `/agents/:name/verify` | `agents:read` | Recompute every hash in the record; `?since=<hash>` checks an old head is still in it |
 | `POST` | `/agents/:name/share` | `agents:write` | Make a public proof link `{ bodies? }`; `DELETE` turns it off |
 | `GET` | `/agents/:name/export` | `agents:read` | The whole record as one JSON file, `?download=1` to save it |
 | `POST` | `/agents/:name/redact` | `agents:write` | Remove a memory's text `{ id, reason? }`, keep its hash |
@@ -119,7 +119,7 @@ api/            serverless functions
   v1/           the public API
   proof/        public proof links, no key needed
 tools/
-  verify-export.js  check an export offline: node tools/verify-export.js file.json
+  verify-export.js  check an export offline: node tools/verify-export.js file.json [--since old.json]
 index.html      landing page
 docs.html       handbook and API reference
 console.html    key management and playground
